@@ -11,15 +11,15 @@ import ContactUs from "./home/contactUs/contactUs";
 export default function Home() {
   return (
     <div>
-       <Hero/>
-       <LogoSlider/>
-       <Services/>
-       <ArticleFirst/>
-       <CaseStudies/>
-       <WorkingProcess/>
-       <Team/>
-       <Testimonials/>  
-       <ContactUs/>  
+        <Hero/>
+        <LogoSlider/>
+        <Services/>
+        <ArticleFirst/>
+        <CaseStudies/>
+        <WorkingProcess/>
+        <Team/>
+        <Testimonials/>  
+        <ContactUs/>  
       </div>
   );
 }
