@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import plus from "../../../public/accordion/plusIcon.svg";
 import minus from "../../../public/accordion/minusIcon.svg";
-import { motion } from "framer-motion";
 
 interface AccordionProps {
     number?: string;
@@ -18,22 +17,24 @@ interface AccordionProps {
     classNameContainerTitleAndButton?: string;
     classNameOpen?: string;
     classNameIcon?: string;
+    classNameLine?: string;
 }
 
 export const Accordion :React.FC<AccordionProps> = ({title, description, className = '', classNameTitle = '', classNameIcon = '',
-    classNameDescription = '', classNameNumber = '', number, classNameContainerTitle='', classNameContainerTitleAndButton = '', classNameOpen=''
+    classNameDescription = '', classNameNumber = '', number, classNameContainerTitle='', classNameContainerTitleAndButton = '', classNameOpen='', 
+    classNameLine=''
 }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <section className={isOpen ? `${className} ${classNameOpen}` : className} >
-            <section className={`${classNameContainerTitleAndButton} ${isOpen ? classNameOpen : ''}`}>
+        <section className={`${className} ${isOpen ? classNameOpen : ""}`.trim()} >
+            <section className={`${classNameContainerTitleAndButton} ${isOpen ? classNameOpen : ''}`.trim()}>
                 <div className={classNameContainerTitle}>
                 {number && number.split('\n').map((line, i) => (
                     <div key={i} className={classNameNumber}>
                         {line}
                     </div>
-                ))}
+                ))} 
 
                 {title.split('\n').map((line, i) => (
                     <div key={i} className={classNameTitle}>
@@ -41,23 +42,18 @@ export const Accordion :React.FC<AccordionProps> = ({title, description, classNa
                     </div>
                 ))}
                 </div>
-                <button onClick={() => setIsOpen(!isOpen)}>
-                    <Image className={classNameIcon} src={isOpen ? minus : plus} alt="Plus icon" width={58} height={58} priority/>
+                <button onClick={() => setIsOpen((prev) => !prev)} aria-expanded={isOpen}>
+                    <Image className={classNameIcon} src={isOpen ? minus : plus} alt="Plus icon" width={58} height={58} priority />
                 </button> 
-            </section>     
-            <motion.div 
-                className={classNameDescription} 
-                initial={{ height: 0}}
-                animate={isOpen ? { height: "100px" } : { height: 0, opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-                style={{ overflow: 'hidden' }}
-             >
-                {isOpen && description.split('\n').map((line, i) => (
-                    <div key={i}>
-                        <p>{line}</p>
-                    </div>
+            </section>
+            <div className={classNameDescription} aria-hidden={!isOpen}>
+                <div>
+                {description.split('\n').map((line, i) => (
+                        // <span className={classNameLine}/>
+                        <p key={i}>{line}</p>
                 ))}
-            </motion.div>
+                </div>
+            </div>
         </section>
     )   
 }

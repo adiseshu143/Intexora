@@ -51,6 +51,7 @@ const WorkingProcess = () => {
                 classNameContainerTitle={stl.main__containerText}
                 number={cartContent.number}  classNameNumber={stl.main__number}
                 title={cartContent.title} classNameTitle={stl.main__title}
+                classNameLine={stl.main__line}
                 description={cartContent.description} classNameDescription={stl.open__description}
                 classNameIcon={stl.main__icon}
                 />

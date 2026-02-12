@@ -44,6 +44,7 @@ const AskedQuestions = () => {
                     classNameContainerTitleAndButton={stl.main__contentPrev}
                     classNameContainerTitle={stl.main__containerText}
                     title={cartContent.title} classNameTitle={stl.main__title}
+                    classNameLine={stl.main__line}
                     description={cartContent.description} classNameDescription={stl.open__description}
                     classNameIcon={stl.main__icon}
                 />
