@@ -65,7 +65,7 @@ const Footer = () => {
                 <div className={stl.footer__contactUs}>
                     <h4 className={stl.footer__title}>Contact us</h4>
                     <address className={stl.footer__info}>
-                        <a href="mailto: ivannakucovol@gmail.com" className={stl.footer__contact}>Email: info@positivus.com</a>
+                        <a href="mailto: ivanna.codeslab@gmail.com" className={stl.footer__contact}>Email: info@positivus.com</a>
                         <a href="tel:555-567-8901" className={stl.footer__contact}>Phone: 555-567-8901</a>
                         <p className={stl.footer__contact}>Address: 1234 Main St
                         Moonstone City, Stardust State 12345</p>
