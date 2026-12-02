@@ -4,7 +4,7 @@ import Link from "next/link";
 import styles from "./SolutionCategoryCard.module.scss";
 import { PrimaryCategoryOverview, Solution } from "@/types/solution";
 import Button from "@/components/ui/Button";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon, SolutionIcon } from "@/components/ui/Icons";
 
 interface SolutionCategoryCardProps {
   category: PrimaryCategoryOverview;
@@ -41,8 +41,15 @@ export default function SolutionCategoryCard({
                 href={`/solutions/${item.category}/${item.slug}`}
                 className={styles.subItemLink}
               >
-                <span className={styles.dot} aria-hidden="true" />
-                <span>{item.name}</span>
+                <span className={styles.subItemLeft}>
+                  <span className={styles.subIconBox} aria-hidden="true">
+                    <SolutionIcon name={item.icon} size={18} />
+                  </span>
+                  <span className={styles.subItemName}>{item.name}</span>
+                </span>
+                <span className={styles.subArrow} aria-hidden="true">
+                  <ArrowRightIcon size={15} />
+                </span>
               </Link>
             ))}
           </div>
