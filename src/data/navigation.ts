@@ -36,7 +36,7 @@ export function getDesktopNavLinks(): NavLinkItem[] {
 }
 
 export const HEADER_CTA = {
-  label: "Get a Quote",
+  label: "Let's Talk",
   href: "/request-quote",
 };
 
