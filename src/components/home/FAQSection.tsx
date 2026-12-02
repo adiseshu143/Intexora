@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./FAQSection.module.scss";
 import Container from "@/components/ui/Container";
@@ -13,8 +14,21 @@ export default function FAQSection() {
       <Container>
         <MotionReveal>
           <div className={styles.layout}>
-            <div>
+            <div className={styles.introCol}>
               <h2 className={styles.heading}>Frequently Asked Questions</h2>
+
+              <div className={styles.imageCard}>
+                <div className={styles.imageWrap}>
+                  <Image
+                    src="/images/company/faq-illustration.jpg"
+                    alt="Frequently asked questions illustration showcasing common customer support topics"
+                    fill
+                    sizes="(max-width: 960px) 100vw, 340px"
+                    className={styles.image}
+                  />
+                </div>
+              </div>
+
               <p className={styles.description}>
                 Clear answers about our software development, hardware engineering capabilities, and
                 custom quotation process.

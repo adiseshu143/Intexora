@@ -17,14 +17,16 @@ export default function SolutionCategoryCard({
 }: SolutionCategoryCardProps) {
   return (
     <article className={styles.card}>
-      <div className={styles.imageWrap}>
-        <Image
-          src={category.image}
-          alt={category.imageAlt}
-          fill
-          sizes="(max-width: 960px) 100vw, 580px"
-          className={styles.image}
-        />
+      <div className={styles.mediaStage}>
+        <div className={styles.imageWrap}>
+          <Image
+            src={category.image}
+            alt={category.imageAlt}
+            fill
+            sizes="(max-width: 640px) 260px, 320px"
+            className={styles.image}
+          />
+        </div>
       </div>
 
       <div className={styles.body}>

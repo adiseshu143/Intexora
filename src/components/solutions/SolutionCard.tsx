@@ -8,9 +8,10 @@ import { cn } from "@/lib/utilities";
 
 interface SolutionCardProps {
   solution: Solution;
-  variant?: "standard" | "bentoLarge";
+  variant?: "standard" | "bentoLarge" | "compact";
   showCapabilities?: boolean;
   showQuoteButton?: boolean;
+  eagerImage?: boolean;
 }
 
 export default function SolutionCard({
@@ -18,21 +19,31 @@ export default function SolutionCard({
   variant = "standard",
   showCapabilities = false,
   showQuoteButton = false,
+  eagerImage = false,
 }: SolutionCardProps) {
   const detailHref = `/solutions/${solution.category}/${solution.slug}`;
   const quoteHref = `/request-quote?category=${solution.category}&solution=${solution.slug}`;
 
   return (
-    <article className={cn(styles.card, variant === "bentoLarge" && styles.bentoLarge)}>
+    <article
+      className={cn(
+        styles.card,
+        variant === "bentoLarge" && styles.bentoLarge,
+        variant === "compact" && styles.compact
+      )}
+    >
       <Link href={detailHref} className={styles.imageWrap}>
         <Image
           src={solution.heroImage}
           alt={solution.heroImageAlt}
           fill
+          loading={eagerImage ? "eager" : undefined}
           sizes={
             variant === "bentoLarge"
               ? "(max-width: 768px) 100vw, 420px"
-              : "(max-width: 768px) 100vw, 380px"
+              : variant === "compact"
+                ? "(max-width: 768px) 85vw, 340px"
+                : "(max-width: 768px) 100vw, 380px"
           }
           className={styles.image}
         />
