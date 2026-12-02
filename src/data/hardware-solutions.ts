@@ -11,8 +11,8 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "Intelligent connected systems designed to support device communication, monitoring, and automation.",
     description:
       "We architect practical IoT solutions connecting field sensors, gateways, and cloud or local monitoring interfaces—engineered around real operational monitoring and automation requirements.",
-    heroImage: "/images/hardware/iot/iot-solutions.svg",
-    heroImageAlt: "Illustrative IoT gateway hub and wireless sensor modules diagram",
+    heroImage: "/images/hardware/iot/iot-solutions.png",
+    heroImageAlt: "3D industrial IoT gateway unit surrounded by wireless sensor nodes and connectivity rings",
     icon: "wifi",
     capabilities: [
       "Connected sensor & node integration",
@@ -56,8 +56,8 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "Smart automation solutions designed to improve convenience, control, and efficiency within home environments.",
     description:
       "We design customized home automation systems combining smart switches, environmental sensors, and intuitive control interfaces for modern residential spaces.",
-    heroImage: "/images/hardware/home-automation/smart-home.svg",
-    heroImageAlt: "Illustrative smart home wall control panel and connected automation modules",
+    heroImage: "/images/hardware/home-automation/smart-home.png",
+    heroImageAlt: "3D smart home wall control panel, automation relay hub, and wireless controller node",
     icon: "home",
     capabilities: [
       "Smart lighting & appliance control concepts",
@@ -233,7 +233,7 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
     category: "hardware",
     categoryLabel: "Hardware & Engineering",
     shortDescription:
-      "Printed circuit board design and manufacturing solutions tailored to electronic product requirements, subject to company confirmation.",
+      "Printed circuit board design and manufacturing coordination tailored to electronic product requirements.",
     description:
       "We support schematic capture, printed circuit board layout, and manufacturing coordination tailored to your custom electronic and embedded hardware designs.",
     heroImage: "/images/hardware/pcb/pcb-design.jpg",

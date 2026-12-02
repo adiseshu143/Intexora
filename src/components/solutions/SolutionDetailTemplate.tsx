@@ -1,16 +1,17 @@
 import React from "react";
-import Image from "next/image";
-import styles from "@/styles/InnerPage.module.scss";
+import styles from "./SolutionDetailTemplate.module.scss";
+import PageHero from "@/components/layout/PageHero";
 import Container from "@/components/ui/Container";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Accordion from "@/components/ui/Accordion";
 import ProductSpecifications from "@/components/products/ProductSpecifications";
 import SolutionCard from "@/components/solutions/SolutionCard";
+import CTASection from "@/components/home/CTASection";
 import { Solution } from "@/types/solution";
 import { PROCESS_STEPS } from "@/data/process";
 import { FAQ_ITEMS } from "@/data/faq";
-import { ArrowUpRightIcon, CheckCircleIcon, DownloadIcon, SolutionIcon } from "@/components/ui/Icons";
+import { ArrowUpRightIcon, CheckCircleIcon, DownloadIcon } from "@/components/ui/Icons";
 
 interface SolutionDetailTemplateProps {
   solution: Solution;
@@ -22,6 +23,10 @@ export default function SolutionDetailTemplate({
   related,
 }: SolutionDetailTemplateProps) {
   const quoteHref = `/request-quote?category=${solution.category}&solution=${solution.slug}`;
+  const categoryLabel =
+    solution.category === "software"
+      ? "SOFTWARE & DIGITAL SOLUTIONS"
+      : "HARDWARE & ENGINEERING SOLUTIONS";
 
   const matchingFaqs =
     solution.faq && solution.faq.length > 0
@@ -41,119 +46,98 @@ export default function SolutionDetailTemplate({
 
   return (
     <>
-      <section className={styles.section}>
-        <Container>
-          <div className={styles.twoCol}>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                <span
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: "var(--radius-sm)",
-                    backgroundColor: "var(--color-primary-light)",
-                    color: "var(--color-primary)",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  <SolutionIcon name={solution.icon} size={22} />
-                </span>
-                <h1 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", margin: 0 }}>
-                  {solution.name}
-                </h1>
-              </div>
-
-              <p style={{ fontSize: "1.0625rem", marginBottom: 20 }}>{solution.description}</p>
-
-              {solution.provisionalNote && (
-                <div className={styles.noticeBanner} style={{ marginBottom: 24 }}>
-                  {solution.provisionalNote}
-                </div>
-              )}
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                <Button href={quoteHref} variant="primary" size="md">
-                  <span>Request a Quote</span>
-                  <ArrowUpRightIcon size={16} />
-                </Button>
-                <Button
-                  href={`/contact?category=${solution.category}&solution=${solution.slug}`}
-                  variant="outline"
-                  size="md"
-                >
-                  Contact Our Team
-                </Button>
-              </div>
-            </div>
-
-            <div className={styles.imageBox}>
-              <Image
-                src={solution.heroImage}
-                alt={solution.heroImageAlt}
-                fill
-                priority
-                sizes="(max-width: 960px) 100vw, 580px"
-                style={{ objectFit: "cover" }}
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        label={categoryLabel}
+        titlePrefix={solution.name}
+        description={solution.description}
+        imageSrc={solution.heroImage}
+        imageAlt={solution.heroImageAlt}
+        surface="white"
+        actions={
+          <>
+            <Button href={quoteHref} variant="primary" size="md">
+              <span>Request a Quote</span>
+              <ArrowUpRightIcon size={16} />
+            </Button>
+            <Button
+              href={`/contact?category=${solution.category}&solution=${solution.slug}`}
+              variant="outline"
+              size="md"
+            >
+              Contact Our Team
+            </Button>
+          </>
+        }
+      />
 
       <section className={styles.sectionMuted}>
         <Container>
-          <div className={styles.twoCol}>
-            <div className={styles.panel}>
-              <h2 className={styles.blockTitle}>
+          <div className={styles.capabilitiesLayout}>
+            <div className={styles.numberedCapabilities}>
+              <p className={styles.sectionLabel}>CORE CAPABILITIES</p>
+              <h2 className={styles.sectionTitle}>
                 {solution.category === "software"
-                  ? "Digital Capabilities & Deliverables"
-                  : "Engineering Capabilities"}
+                  ? "Digital Scope & Deliverables"
+                  : "Engineering Scope & Architecture"}
               </h2>
-              <ul className={styles.checkList}>
-                {solution.capabilities.map((cap) => (
-                  <li key={cap} className={styles.checkItem}>
-                    <CheckCircleIcon size={18} className={styles.checkIcon} />
-                    <span>{cap}</span>
-                  </li>
-                ))}
-              </ul>
 
-              <h3 style={{ marginTop: 24, marginBottom: 12, fontSize: "1.0625rem" }}>
-                Key Features
-              </h3>
-              <ul className={styles.checkList}>
+              <div className={styles.capGrid}>
+                {solution.capabilities.map((cap, index) => (
+                  <div key={cap} className={styles.capCard}>
+                    <span className={styles.capNum}>0{index + 1}</span>
+                    <span className={styles.capText}>{cap}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.darkFeaturesPanel}>
+              <p className={styles.darkLabel}>IMPLEMENTATION STANDARDS</p>
+              <h3 className={styles.darkTitle}>Key Technical Features</h3>
+              <ul className={styles.darkList}>
                 {solution.features.map((feat) => (
-                  <li key={feat} className={styles.checkItem}>
-                    <CheckCircleIcon size={18} className={styles.checkIcon} />
+                  <li key={feat} className={styles.darkItem}>
+                    <CheckCircleIcon size={18} className={styles.orangeIcon} />
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+        </Container>
+      </section>
 
-            <div className={styles.panel}>
-              <h2 className={styles.blockTitle}>Business Benefits</h2>
-              <ul className={styles.checkList}>
+      <section className={styles.sectionWhite}>
+        <Container>
+          <div className={styles.outcomesGrid}>
+            <div className={styles.benefitsBox}>
+              <p className={styles.sectionLabel}>VALUE DELIVERY</p>
+              <h2 className={styles.sectionTitle}>Practical Business Benefits</h2>
+              <ul className={styles.benefitsList}>
                 {solution.benefits.map((benefit) => (
-                  <li key={benefit} className={styles.checkItem}>
-                    <CheckCircleIcon size={18} className={styles.checkIcon} />
+                  <li key={benefit} className={styles.benefitItem}>
+                    <CheckCircleIcon size={18} className={styles.orangeIcon} />
                     <span>{benefit}</span>
                   </li>
                 ))}
               </ul>
+            </div>
 
-              <h3 style={{ marginTop: 24, marginBottom: 12, fontSize: "1.0625rem" }}>
-                Applications &amp; Use Cases
-              </h3>
-              <div className={styles.tagRow}>
+            <div className={styles.applicationsBox}>
+              <p className={styles.sectionLabel}>USE CASES</p>
+              <h2 className={styles.sectionTitle}>Applications &amp; Deployment Areas</h2>
+              <div className={styles.tagGrid}>
                 {solution.applications.map((app) => (
                   <Badge key={app} variant="orangeSoft">
                     {app}
                   </Badge>
                 ))}
+              </div>
+              <div className={styles.appCtaRow}>
+                <Button href={quoteHref} variant="outlineOrange" size="sm">
+                  <span>Scope Your Use Case</span>
+                  <ArrowUpRightIcon size={15} />
+                </Button>
               </div>
             </div>
           </div>
@@ -161,24 +145,27 @@ export default function SolutionDetailTemplate({
       </section>
 
       {solution.specifications && solution.specifications.length > 0 && (
-        <section className={styles.section}>
+        <section className={styles.sectionMuted}>
           <Container>
-            <h2 className={styles.blockTitle}>Technical Specifications</h2>
+            <p className={styles.sectionLabel}>PARAMETERS</p>
+            <h2 className={styles.sectionTitle} style={{ marginBottom: 20 }}>
+              Technical Specifications
+            </h2>
             <ProductSpecifications specifications={solution.specifications} />
           </Container>
         </section>
       )}
 
       {solution.documents && solution.documents.length > 0 && (
-        <section className={styles.section}>
+        <section className={styles.sectionWhite}>
           <Container>
-            <h2 className={styles.blockTitle}>Documentation</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <h2 className={styles.sectionTitle} style={{ marginBottom: 20 }}>
+              Documentation
+            </h2>
+            <div className={styles.docsStack}>
               {solution.documents.map((doc) => (
                 <div key={doc.title} className={styles.docCard}>
-                  <span style={{ fontWeight: 700, color: "var(--color-heading)" }}>
-                    {doc.title}
-                  </span>
+                  <span className={styles.docTitle}>{doc.title}</span>
                   <Button href={doc.url} download variant="outlineOrange" size="sm">
                     <DownloadIcon size={15} />
                     <span>Download</span>
@@ -190,27 +177,18 @@ export default function SolutionDetailTemplate({
         </section>
       )}
 
-      <section className={styles.section}>
+      <section className={styles.sectionMuted}>
         <Container>
-          <h2 className={styles.blockTitle} style={{ marginBottom: 20 }}>
+          <p className={styles.sectionLabel}>PROCESS</p>
+          <h2 className={styles.sectionTitle} style={{ marginBottom: 24 }}>
             Development &amp; Delivery Lifecycle
           </h2>
-          <div className={styles.grid3}>
+          <div className={styles.lifecycleStrip}>
             {PROCESS_STEPS.map((step) => (
-              <div key={step.number} className={styles.panelMuted} style={{ padding: 20 }}>
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 800,
-                    color: "var(--color-primary-accessible)",
-                  }}
-                >
-                  Step {step.number}
-                </span>
-                <h3 style={{ marginTop: 6, marginBottom: 6, fontSize: "1.0625rem" }}>
-                  {step.title}
-                </h3>
-                <p style={{ fontSize: "0.875rem" }}>{step.description}</p>
+              <div key={step.number} className={styles.lifecycleCell}>
+                <span className={styles.lifecycleStep}>Step {step.number}</span>
+                <h3 className={styles.lifecycleTitle}>{step.title}</h3>
+                <p className={styles.lifecycleDesc}>{step.description}</p>
               </div>
             ))}
           </div>
@@ -218,16 +196,18 @@ export default function SolutionDetailTemplate({
       </section>
 
       {related.length > 0 && (
-        <section className={styles.sectionMuted}>
+        <section className={styles.sectionWhite}>
           <Container>
-            <h2 className={styles.blockTitle} style={{ marginBottom: 24 }}>
+            <p className={styles.sectionLabel}>CONTINUE EXPLORING</p>
+            <h2 className={styles.sectionTitle} style={{ marginBottom: 24 }}>
               Related Solutions
             </h2>
-            <div className={styles.grid3}>
+            <div className={styles.relatedGrid}>
               {related.map((item) => (
                 <SolutionCard
                   key={item.id}
                   solution={item}
+                  variant="compact"
                   showQuoteButton={item.category === "hardware"}
                 />
               ))}
@@ -236,33 +216,27 @@ export default function SolutionDetailTemplate({
         </section>
       )}
 
-      <section className={styles.section}>
+      <section className={styles.sectionMuted}>
         <Container>
-          <div style={{ maxWidth: 820, marginBottom: 48 }}>
-            <h2 className={styles.blockTitle}>Solution Questions</h2>
-            <Accordion items={matchingFaqs} />
-          </div>
-
-          <div className={styles.ctaBanner}>
-            <div>
-              <h2 className={styles.ctaTitle}>Discuss Your {solution.name} Project</h2>
-              <p className={styles.ctaText}>
-                Share your technical requirements and receive a customized quotation from Intexora
-                Global.
-              </p>
-            </div>
-            <div className={styles.ctaActions}>
-              <Button href={quoteHref} variant="white">
-                <span>Request a Quote</span>
-                <ArrowUpRightIcon size={16} />
-              </Button>
-              <Button href="/contact" variant="dark">
-                Contact Our Team
-              </Button>
-            </div>
+          <div className={styles.faqWrap}>
+            <p className={styles.sectionLabel}>FAQ</p>
+            <h2 className={styles.sectionTitle} style={{ marginBottom: 22 }}>
+              Solution Questions
+            </h2>
+            <Accordion items={matchingFaqs} defaultOpenIndex={0} />
           </div>
         </Container>
       </section>
+
+      <CTASection
+        title={`Discuss Your ${solution.name} Project`}
+        description="Share your project scope and operational requirements for a customized technical review and quotation."
+        primaryLabel="Let's Talk"
+        primaryHref={quoteHref}
+        secondaryLabel="Contact Our Team"
+        secondaryHref={`/contact?category=${solution.category}&solution=${solution.slug}`}
+        surface="white"
+      />
     </>
   );
 }

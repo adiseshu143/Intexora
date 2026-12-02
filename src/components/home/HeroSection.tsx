@@ -73,8 +73,8 @@ export default function HeroSection() {
           >
             <div className={styles.imageWrap}>
               <Image
-                src="/images/hero/intexora-hero.svg"
-                alt="Intexora technology composition displaying laptop web interface, smartphone application, embedded circuit board, IoT sensor, and mechanical hardware"
+                src="/images/company/about-hero-3d.png"
+                alt="Intexora 3D technology composition displaying software interface, mobile application, embedded circuit board, and IoT node"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 560px"

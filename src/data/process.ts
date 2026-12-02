@@ -1,10 +1,10 @@
 import { ProcessStep } from "@/types/company";
 
 export const PROCESS_CONFIG = {
-  eyebrow: "Our Development Process",
+  eyebrow: "OUR APPROACH",
   heading: "From Concept to Practical Delivery",
   description:
-    "A structured six-stage software and engineering lifecycle designed around clear requirements, iterative validation, and dependable handover. (Workflow subject to company confirmation.)",
+    "A structured six-stage software and engineering lifecycle designed around clear requirements, iterative validation, and dependable handover.",
 };
 
 export const PROCESS_STEPS: ProcessStep[] = [

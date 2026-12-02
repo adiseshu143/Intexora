@@ -1,13 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
-import styles from "@/styles/InnerPage.module.scss";
-import PageBanner from "@/components/layout/PageBanner";
+import styles from "./ContactQuote.module.scss";
+import PageHero from "@/components/layout/PageHero";
 import Container from "@/components/ui/Container";
 import ContactForm from "@/components/forms/ContactForm";
 import { COMPANY_INFO } from "@/data/company";
 import { isValidSolutionSelection } from "@/lib/solutions";
 import { buildPageMetadata } from "@/lib/seo";
-import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
+import { CheckCircleIcon, GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Intexora Global",
@@ -32,79 +32,104 @@ export default async function ContactPage({
 
   return (
     <>
-      <PageBanner
-        title="Contact Intexora Global"
-        description="Share your software or hardware engineering enquiry below, or contact our team directly at contact@intexoraglobal.com."
+      <PageHero
+        label="CONTACT US"
+        titlePrefix="Start a Conversation With"
+        titleHighlight="Intexora Global."
+        description="Share your website, software application, brand identity, IoT, or custom hardware engineering requirements using the enquiry form below."
+        imageSrc="/images/contact/contact-hero-3d.png"
+        imageAlt="3D communication illustration representing project enquiries and technical consultation"
       />
 
       <section className={styles.section}>
         <Container>
-          <div className={styles.twoCol}>
-            <div className={styles.panel}>
-              <h2 className={styles.blockTitle}>Project &amp; Solution Enquiry</h2>
-              <ContactForm defaultCategory={category} defaultSolutionSlug={solutionSlug} />
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              <div className={styles.panelMuted}>
-                <h2 className={styles.blockTitle}>Verified Contact Details</h2>
-                <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                  <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                    <MailIcon size={20} className={styles.checkIcon} />
+          <div className={styles.grid}>
+            <div className={styles.infoColumn}>
+              <div className={styles.channelsCard}>
+                <p className={styles.sectionLabel}>DIRECT CHANNELS</p>
+                <h2 className={styles.cardHeading}>Official Contact Information</h2>
+                <div className={styles.channelList}>
+                  <div className={styles.channelItem}>
+                    <span className={styles.channelIcon}>
+                      <MailIcon size={18} />
+                    </span>
                     <div>
-                      <div style={{ fontWeight: 700, color: "var(--color-heading)" }}>
-                        Official Email
-                      </div>
-                      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                      <div className={styles.channelLabel}>Official Email</div>
+                      <a href={`mailto:${contact.email}`} className={styles.channelValue}>
+                        {contact.email}
+                      </a>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                    <GlobeIcon size={20} className={styles.checkIcon} />
+                  <div className={styles.channelItem}>
+                    <span className={styles.channelIcon}>
+                      <GlobeIcon size={18} />
+                    </span>
                     <div>
-                      <div style={{ fontWeight: 700, color: "var(--color-heading)" }}>
-                        Official Website
-                      </div>
-                      <a href={officialWebsiteUrl} target="_blank" rel="noopener noreferrer">
-                        {officialWebsiteUrl}
+                      <div className={styles.channelLabel}>Official Website</div>
+                      <a
+                        href={officialWebsiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.channelValue}
+                      >
+                        intexoraglobal.com
                       </a>
                     </div>
                   </div>
 
                   {contact.phone && (
-                    <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                      <PhoneIcon size={20} className={styles.checkIcon} />
+                    <div className={styles.channelItem}>
+                      <span className={styles.channelIcon}>
+                        <PhoneIcon size={18} />
+                      </span>
                       <div>
-                        <div style={{ fontWeight: 700, color: "var(--color-heading)" }}>Phone</div>
-                        <a href={`tel:${contact.phone}`}>{contact.phone}</a>
+                        <div className={styles.channelLabel}>Phone</div>
+                        <a href={`tel:${contact.phone}`} className={styles.channelValue}>
+                          {contact.phone}
+                        </a>
                       </div>
                     </div>
                   )}
 
                   {contact.address && (
-                    <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                      <MapPinIcon size={20} className={styles.checkIcon} />
+                    <div className={styles.channelItem}>
+                      <span className={styles.channelIcon}>
+                        <MapPinIcon size={18} />
+                      </span>
                       <div>
-                        <div style={{ fontWeight: 700, color: "var(--color-heading)" }}>
-                          Office Address
-                        </div>
-                        <p>{contact.address}</p>
+                        <div className={styles.channelLabel}>Office Address</div>
+                        <p className={styles.channelValue}>{contact.address}</p>
                       </div>
                     </div>
                   )}
                 </div>
               </div>
 
-              {(!contact.phone || !contact.address) && (
-                <div className={styles.panel}>
-                  <h3 style={{ marginBottom: 8 }}>Pending Contact Fields</h3>
-                  <p style={{ fontSize: "0.9rem" }}>
-                    Phone number, physical office address, WhatsApp number, and social media URLs
-                    were not published on the official Intexora Global website and are omitted
-                    here until officially confirmed.
-                  </p>
-                </div>
-              )}
+              <div className={styles.darkGuideCard}>
+                <p className={styles.darkLabel}>ENQUIRY PROCESS</p>
+                <h3 className={styles.darkTitle}>Structured Project Review</h3>
+                <ul className={styles.guideList}>
+                  <li className={styles.guideItem}>
+                    <CheckCircleIcon size={17} className={styles.orangeIcon} />
+                    <span>Select either Software &amp; Digital or Hardware &amp; Engineering</span>
+                  </li>
+                  <li className={styles.guideItem}>
+                    <CheckCircleIcon size={17} className={styles.orangeIcon} />
+                    <span>Specify the relevant solution area and functional goals</span>
+                  </li>
+                  <li className={styles.guideItem}>
+                    <CheckCircleIcon size={17} className={styles.orangeIcon} />
+                    <span>Direct technical follow-up coordinated via {contact.email}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className={styles.formCard}>
+              <p className={styles.sectionLabel}>PROJECT ENQUIRY</p>
+              <h2 className={styles.cardHeading}>Tell Us About Your Project</h2>
+              <ContactForm defaultCategory={category} defaultSolutionSlug={solutionSlug} />
             </div>
           </div>
         </Container>

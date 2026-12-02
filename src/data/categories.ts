@@ -7,7 +7,7 @@ export const PRIMARY_CATEGORIES: PrimaryCategoryOverview[] = [
     title: "Software & Digital Solutions",
     description:
       "Modern websites, custom web and mobile applications, distinctive brand identities, and visual communication assets designed around user experience and business clarity.",
-    image: "/images/software/software-overview.jpg",
+    image: "/images/software/software-overview.png",
     imageAlt: "Websites, mobile applications, and brand identity visual composition",
     ctaLabel: "Explore Software Solutions",
     href: "/solutions/software",
@@ -18,7 +18,7 @@ export const PRIMARY_CATEGORIES: PrimaryCategoryOverview[] = [
     title: "Hardware & Engineering Solutions",
     description:
       "Connected IoT deployments, home automation, embedded systems, customized electronics, mechanical components, and PCB design & manufacturing solutions.",
-    image: "/images/hardware/hardware-overview.jpg",
+    image: "/images/hardware/hardware-overview.png",
     imageAlt: "IoT modules, embedded circuit boards, smart home controls, and precision mechanical hardware",
     ctaLabel: "Explore Hardware Solutions",
     href: "/solutions/hardware",

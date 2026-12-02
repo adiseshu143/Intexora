@@ -57,8 +57,8 @@ export const SOFTWARE_SOLUTIONS: Solution[] = [
       "User-friendly mobile and web applications designed around business requirements and customer needs.",
     description:
       "We develop custom mobile and web applications tailored to specific operational workflows, customer portals, and connected device interfaces—prioritizing intuitive usability and dependable architecture.",
-    heroImage: "/images/software/applications/app-dev.svg",
-    heroImageAlt: "Modern smartphone mockups showing clean mobile application interfaces",
+    heroImage: "/images/software/applications/app-dev.png",
+    heroImageAlt: "3D orange and white smartphones showing clean modular mobile application interfaces",
     icon: "smartphone",
     capabilities: [
       "Mobile applications",
@@ -147,8 +147,8 @@ export const SOFTWARE_SOLUTIONS: Solution[] = [
       "Professional visual communication solutions designed to strengthen brand recognition and customer engagement.",
     description:
       "We produce clean, structured visual design collateral—including product brochures, marketing creatives, promotional graphics, and digital presentation assets—aligned with your brand identity.",
-    heroImage: "/images/software/graphic-design/creative-design.svg",
-    heroImageAlt: "Corporate brochures, visual layout grids, and digital creative design compositions",
+    heroImage: "/images/software/graphic-design/creative-design.png",
+    heroImageAlt: "3D brand identity color swatches, vector design tools, and print brochure compositions",
     icon: "layers",
     capabilities: [
       "Promotional graphics",

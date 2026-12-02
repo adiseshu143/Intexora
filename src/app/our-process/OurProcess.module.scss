@@ -1,0 +1,233 @@
+.section {
+  padding: 72px 0;
+  background-color: var(--color-white);
+
+  @media (max-width: 768px) {
+    padding: 48px 0;
+  }
+}
+
+.sectionMuted {
+  padding: 72px 0;
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+
+  @media (max-width: 768px) {
+    padding: 48px 0;
+  }
+}
+
+.sectionHead {
+  margin-bottom: 32px;
+}
+
+.sectionLabel {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  color: var(--color-heading);
+}
+
+.connectedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.milestoneCard {
+  position: relative;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-white);
+  }
+}
+
+.milestoneTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.milestoneIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  border: 1px solid #ffd8bd;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.milestoneNum {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.horizontalConnector {
+  position: absolute;
+  top: 40px;
+  right: -20px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+
+  @media (max-width: 960px) {
+    display: none;
+  }
+}
+
+.milestoneTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.milestoneDesc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.tracksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.softwareTrack,
+.hardwareTrack {
+  border-radius: var(--radius-xl);
+  padding: 32px;
+
+  @media (max-width: 640px) {
+    padding: 24px 20px;
+  }
+}
+
+.softwareTrack {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+}
+
+.hardwareTrack {
+  background-color: var(--color-primary-light);
+  border: 1px solid #ffd8bd;
+}
+
+.trackHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.trackIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trackTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-heading);
+}
+
+.trackSub {
+  font-size: 0.84rem;
+  color: var(--color-body);
+}
+
+.phaseList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phaseRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.phaseNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phaseName {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 2px;
+}
+
+.phaseDetail {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--color-body);
+}

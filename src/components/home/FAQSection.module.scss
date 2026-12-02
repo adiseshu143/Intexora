@@ -34,10 +34,8 @@
 .imageCard {
   width: 100%;
   max-width: 340px;
-  padding: 12px;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  padding: 0;
+  background-color: transparent;
   margin-bottom: 18px;
 
   @media (max-width: 640px) {
@@ -49,9 +47,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
-  border-radius: var(--radius-md);
   overflow: hidden;
-  background-color: var(--color-white);
+  background-color: transparent;
 }
 
 .image {

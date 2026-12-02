@@ -23,10 +23,6 @@ export default function TermsPage() {
       <section className={styles.section}>
         <Container>
           <div className={styles.prose}>
-            <p>
-              <strong>Template Notice:</strong> Review and finalize these Terms &amp; Conditions
-              with your organization&apos;s legal counsel prior to production release.
-            </p>
             <h2>1. Solution Information</h2>
             <p>
               Descriptions of Software &amp; Digital Solutions and Hardware &amp; Engineering

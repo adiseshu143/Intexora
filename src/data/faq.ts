@@ -20,7 +20,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: "Hardware Questions",
     question: "Can customers request customized electronic or mechanical hardware?",
     answer:
-      "Yes. Our Hardware & Engineering Solutions cover customized electronic assemblies, embedded microcontroller systems, customized mechanical components/enclosures, IoT/home automation systems, and PCB design & manufacturing coordination subject to technical scope confirmation.",
+      "Yes. Our Hardware & Engineering Solutions cover customized electronic assemblies, embedded microcontroller systems, customized mechanical components and enclosures, IoT and home automation systems, and PCB design & manufacturing coordination.",
   },
   {
     id: "faq-dev-1",
@@ -34,7 +34,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: "Quotation and Enquiry Questions",
     question: "How can customers request a quotation?",
     answer:
-      "Click 'Get a Quote' from the header or 'Request a Quote' on any individual solution page. Your selected category and solution are automatically preselected in the quotation intake form so you can specify project scope and optional budget or timeline preferences.",
+      "Click 'Let's Talk' from the header or 'Request a Quote' on any individual solution page. Your selected category and solution are automatically preselected in the quotation intake form so you can specify project scope and optional budget or timeline preferences.",
   },
   {
     id: "faq-quote-2",

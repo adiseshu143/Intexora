@@ -12,7 +12,7 @@ interface ProductGalleryProps {
 
 export default function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const safeImages = images.length > 0 ? images : ["/images/software/software-overview.jpg"];
+  const safeImages = images.length > 0 ? images : ["/images/software/software-overview.png"];
   const activeSrc = safeImages[selectedIndex] || safeImages[0];
 
   return (

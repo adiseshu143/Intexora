@@ -1,19 +1,23 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import styles from "@/styles/InnerPage.module.scss";
-import PageBanner from "@/components/layout/PageBanner";
+import styles from "./SoftwareCategoryPage.module.scss";
+import PageHero from "@/components/layout/PageHero";
 import Container from "@/components/ui/Container";
-import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Accordion from "@/components/ui/Accordion";
 import SolutionCard from "@/components/solutions/SolutionCard";
+import CTASection from "@/components/home/CTASection";
 import { SOFTWARE_SOLUTIONS } from "@/data/software-solutions";
 import { PROCESS_STEPS } from "@/data/process";
 import { FAQ_ITEMS } from "@/data/faq";
-import { PROJECTS } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/seo";
-import { ArrowUpRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import {
+  ArrowUpRightIcon,
+  GlobeIcon,
+  LayersIcon,
+  SmartphoneIcon,
+  SparklesIcon,
+} from "@/components/ui/Icons";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Software & Digital Solutions",
@@ -22,9 +26,31 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/software",
 });
 
+const SOFTWARE_PILLARS = [
+  {
+    icon: "globe" as const,
+    title: "Responsive Web Engineering",
+    text: "Clean semantic websites structured around clarity, accessibility, and buyer conversion.",
+  },
+  {
+    icon: "smartphone" as const,
+    title: "Custom App Interfaces",
+    text: "Web portals and mobile companion applications tailored around operational workflows.",
+  },
+  {
+    icon: "sparkles" as const,
+    title: "Memorable Brand Identity",
+    text: "Scalable logo marks, visual typography systems, and unified brand style guidelines.",
+  },
+  {
+    icon: "layers" as const,
+    title: "Cohesive Visual Collateral",
+    text: "Corporate brochures, product sheets, and marketing assets built for technical clarity.",
+  },
+];
+
 export default function SoftwareSolutionsCategoryPage() {
   const solutions = SOFTWARE_SOLUTIONS.filter((s) => s.published);
-  const softwareProjects = PROJECTS.filter((p) => p.published && p.category === "software");
   const faqs = FAQ_ITEMS.filter(
     (f) =>
       f.category === "Software Questions" ||
@@ -34,12 +60,19 @@ export default function SoftwareSolutionsCategoryPage() {
 
   return (
     <>
-      <PageBanner
-        title="Software & Digital Solutions"
+      <PageHero
+        label="SOFTWARE & DIGITAL"
+        titlePrefix="Software &"
+        titleHighlight="Digital Solutions."
         description="Modern websites, custom web and mobile applications, brand identity design, and visual communication collateral crafted around clarity and customer conversion."
+        imageSrc="/images/software/software-overview.png"
+        imageAlt="Software interfaces, mobile apps, and brand design systems visual composition"
         actions={
           <>
-            <Button href="/request-quote?category=software&solution=website-development" variant="primary">
+            <Button
+              href="/request-quote?category=software&solution=website-development"
+              variant="primary"
+            >
               <span>Discuss a Software Project</span>
               <ArrowUpRightIcon size={16} />
             </Button>
@@ -50,144 +83,88 @@ export default function SoftwareSolutionsCategoryPage() {
         }
       />
 
-      <section className={styles.section}>
+      <section className={styles.sectionWhite}>
         <Container>
-          <div className={styles.twoCol} style={{ alignItems: "center", marginBottom: 48 }}>
-            <div>
-              <h2 className={styles.blockTitle}>Digital Experience &amp; Software Engineering</h2>
-              <p style={{ marginBottom: 14 }}>
-                Intexora Global bridges web engineering, application interface design, and visual
-                brand identity under one cohesive workflow—helping businesses launch responsive web
-                presences, intuitive applications, and memorable visual assets.
-              </p>
-              <p>
-                Every digital solution integrates smoothly with our hardware and IoT engineering
-                practice when connected dashboards or companion mobile apps are required.
-              </p>
-            </div>
-            <div className={styles.imageBox}>
-              <Image
-                src="/images/software/software-overview.jpg"
-                alt="Software & Digital Solutions visual presentation"
-                fill
-                priority
-                sizes="(max-width: 960px) 100vw, 560px"
-                style={{ objectFit: "cover" }}
-              />
-            </div>
+          <div className={styles.pillarBar}>
+            {SOFTWARE_PILLARS.map((pillar) => (
+              <div key={pillar.title} className={styles.pillarItem}>
+                <span className={styles.pillarIcon}>
+                  {pillar.icon === "globe" && <GlobeIcon size={20} />}
+                  {pillar.icon === "smartphone" && <SmartphoneIcon size={20} />}
+                  {pillar.icon === "sparkles" && <SparklesIcon size={20} />}
+                  {pillar.icon === "layers" && <LayersIcon size={20} />}
+                </span>
+                <div>
+                  <h2 className={styles.pillarTitle}>{pillar.title}</h2>
+                  <p className={styles.pillarText}>{pillar.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className={styles.grid2}>
-            {solutions.map((sol) => (
-              <SolutionCard key={sol.id} solution={sol} showCapabilities showQuoteButton />
-            ))}
+          <div className={styles.sectionHead}>
+            <p className={styles.sectionLabel}>SOFTWARE OFFERINGS</p>
+            <h2 className={styles.sectionTitle}>Digital Capabilities Built Around Your Goals</h2>
+          </div>
+
+          <div className={styles.asymmetricGrid}>
+            {solutions.map((sol, idx) => {
+              const isWide = idx === 0 || idx === 3;
+              return (
+                <div key={sol.id} className={isWide ? styles.spanWide : styles.spanNarrow}>
+                  <SolutionCard
+                    solution={sol}
+                    variant={isWide ? "bentoLarge" : "standard"}
+                    showCapabilities
+                    showQuoteButton
+                  />
+                </div>
+              );
+            })}
           </div>
         </Container>
       </section>
 
       <section className={styles.sectionMuted}>
         <Container>
-          <div className={styles.twoCol}>
-            <div className={styles.panel}>
-              <h2 className={styles.blockTitle}>Digital Capabilities</h2>
-              <ul className={styles.checkList}>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Responsive business, corporate, and campaign website development</span>
-                </li>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Custom mobile and web application engineering &amp; UI design</span>
-                </li>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Cohesive logo concepts, brand typography, and visual identity kits</span>
-                </li>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Product brochures, promotional graphics, and digital design assets</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className={styles.panel}>
-              <h2 className={styles.blockTitle}>Business Benefits</h2>
-              <ul className={styles.checkList}>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Consistent visual identity across websites, apps, and product print</span>
-                </li>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Accessible, fast-loading digital interfaces built for buyer conversion</span>
-                </li>
-                <li className={styles.checkItem}>
-                  <CheckCircleIcon size={18} className={styles.checkIcon} />
-                  <span>Unified UX across standalone digital products and connected hardware portals</span>
-                </li>
-              </ul>
-            </div>
+          <div className={styles.sectionHead}>
+            <p className={styles.sectionLabel}>DELIVERY WORKFLOW</p>
+            <h2 className={styles.sectionTitle}>Structured Digital Delivery Lifecycle</h2>
           </div>
-        </Container>
-      </section>
 
-      <section className={styles.section}>
-        <Container>
-          <h2 className={styles.blockTitle} style={{ marginBottom: 20 }}>
-            Software Delivery Lifecycle
-          </h2>
-          <div className={styles.grid3}>
+          <div className={styles.lifecycleGrid}>
             {PROCESS_STEPS.map((step) => (
-              <div key={step.number} className={styles.panelMuted} style={{ padding: 20 }}>
-                <Badge variant="orangeSolid">Phase {step.number}</Badge>
-                <h3 style={{ marginTop: 12, marginBottom: 6, fontSize: "1.0625rem" }}>
-                  {step.title}
-                </h3>
-                <p style={{ fontSize: "0.875rem" }}>{step.description}</p>
+              <div key={step.number} className={styles.lifecycleCard}>
+                <span className={styles.lifecycleStep}>Stage {step.number}</span>
+                <h3 className={styles.lifecycleTitle}>{step.title}</h3>
+                <p className={styles.lifecycleDesc}>{step.description}</p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {softwareProjects.length > 0 && (
-        <section className={styles.sectionMuted}>
-          <Container>
-            <h2 className={styles.blockTitle}>Software Projects</h2>
-            <p>Verified software engagements by Intexora Global.</p>
-          </Container>
-        </section>
-      )}
-
-      <section className={styles.sectionMuted}>
+      <section className={styles.sectionWhite}>
         <Container>
-          <div style={{ maxWidth: 820, marginBottom: 48 }}>
-            <h2 className={styles.blockTitle}>Software &amp; Design FAQ</h2>
-            <Accordion items={faqs} />
-          </div>
-
-          <div className={styles.ctaBanner}>
-            <div>
-              <h2 className={styles.ctaTitle}>Start Your Software or Brand Project</h2>
-              <p className={styles.ctaText}>
-                Select your digital solution and share your requirements for a tailored proposal.
-              </p>
+          <div className={styles.faqWrap}>
+            <div className={styles.sectionHead}>
+              <p className={styles.sectionLabel}>COMMON QUESTIONS</p>
+              <h2 className={styles.sectionTitle}>Software &amp; Design FAQ</h2>
             </div>
-            <div className={styles.ctaActions}>
-              <Button
-                href="/request-quote?category=software&solution=website-development"
-                variant="white"
-              >
-                <span>Request a Quote</span>
-                <ArrowUpRightIcon size={16} />
-              </Button>
-              <Button href="/contact" variant="dark">
-                Contact Our Team
-              </Button>
-            </div>
+            <Accordion items={faqs} defaultOpenIndex={0} />
           </div>
         </Container>
       </section>
+
+      <CTASection
+        title="Start Your Website, App, or Brand Identity Project"
+        description="Select your digital solution and share your requirements for a tailored proposal and development plan."
+        primaryLabel="Request a Quote"
+        primaryHref="/request-quote?category=software&solution=website-development"
+        secondaryLabel="Contact Our Team"
+        secondaryHref="/contact"
+        surface="muted"
+      />
     </>
   );
 }

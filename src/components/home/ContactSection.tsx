@@ -84,8 +84,8 @@ export default function ContactSection() {
 
               {(!contact.phone || !contact.address) && (
                 <div className={styles.pendingBox}>
-                  <strong>Additional Contact Channels:</strong> Direct telephone, office address,
-                  and official social links are pending confirmation from Intexora Global.
+                  <strong>Direct Project Coordination:</strong> Share your software, brand, or
+                  hardware requirements via email or the enquiry form for a prompt review.
                 </div>
               )}
             </div>

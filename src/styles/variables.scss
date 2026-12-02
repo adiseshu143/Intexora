@@ -2,7 +2,7 @@
 // Solid colors only — zero gradients, zero neon, zero glassmorphism.
 
 $color-primary: #FF6A00;
-$color-primary-dark: #E65300;
+$color-primary-dark: #D94F00;
 $color-primary-accessible: #C2410C;
 $color-primary-light: #FFF2E8;
 $color-white: #FFFFFF;
@@ -44,6 +44,7 @@ $radius-xl: 20px;
 $radius-pill: 9999px;
 
 // Subtle shadows
-$shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+$shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+$shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.05);
 $shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06);
 $shadow-lg: 0 12px 24px rgba(16, 24, 40, 0.08);

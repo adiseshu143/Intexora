@@ -12,7 +12,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const detailHref = `/products/${product.category}/${product.slug}`;
-  const imageSrc = product.images[0] || "/images/hardware/hardware-overview.jpg";
+  const imageSrc = product.images[0] || "/images/hardware/hardware-overview.png";
 
   return (
     <article className={styles.card}>

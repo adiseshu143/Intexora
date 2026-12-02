@@ -23,6 +23,8 @@ export default function SolutionCard({
 }: SolutionCardProps) {
   const detailHref = `/solutions/${solution.category}/${solution.slug}`;
   const quoteHref = `/request-quote?category=${solution.category}&solution=${solution.slug}`;
+  const isTransparentVisual =
+    solution.heroImage.endsWith(".png") || solution.heroImage.endsWith(".svg");
 
   return (
     <article
@@ -32,7 +34,7 @@ export default function SolutionCard({
         variant === "compact" && styles.compact
       )}
     >
-      <Link href={detailHref} className={styles.imageWrap}>
+      <Link href={detailHref} className={cn(styles.imageWrap, isTransparentVisual && styles.transparentWrap)}>
         <Image
           src={solution.heroImage}
           alt={solution.heroImageAlt}
@@ -45,7 +47,7 @@ export default function SolutionCard({
                 ? "(max-width: 768px) 85vw, 340px"
                 : "(max-width: 768px) 100vw, 380px"
           }
-          className={styles.image}
+          className={cn(styles.image, isTransparentVisual && styles.imageContain)}
         />
       </Link>
 

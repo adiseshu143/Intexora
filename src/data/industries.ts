@@ -1,10 +1,10 @@
 import { IndustryItem } from "@/types/company";
 
 export const INDUSTRIES_CONFIG = {
-  eyebrow: "Industries & Applications",
+  eyebrow: "INDUSTRIES & APPLICATIONS",
   heading: "Practical Applications Across Sectors",
   description:
-    "Suggested application domains where Intexora's software and hardware engineering capabilities align with real operational needs. (Domain applicability confirmed per project.)",
+    "Application domains where Intexora's software and hardware engineering capabilities align with real operational requirements.",
 };
 
 export const INDUSTRIES: IndustryItem[] = [

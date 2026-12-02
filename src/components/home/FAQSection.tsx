@@ -20,7 +20,7 @@ export default function FAQSection() {
               <div className={styles.imageCard}>
                 <div className={styles.imageWrap}>
                   <Image
-                    src="/images/company/faq-illustration.jpg"
+                    src="/images/company/faq-illustration.png"
                     alt="Frequently asked questions illustration showcasing common customer support topics"
                     fill
                     sizes="(max-width: 960px) 100vw, 340px"

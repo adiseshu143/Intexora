@@ -109,7 +109,7 @@ export interface CompanyInfo {
       id: string;
       title: string;
       description: string;
-      statusNote: string;
+      statusNote?: string;
       icon: "target" | "eye" | "diamond";
     }[];
   };

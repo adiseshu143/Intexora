@@ -1,10 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import styles from "@/styles/InnerPage.module.scss";
-import PageBanner from "@/components/layout/PageBanner";
+import PageHero from "@/components/layout/PageHero";
 import Container from "@/components/ui/Container";
 import Accordion from "@/components/ui/Accordion";
 import Button from "@/components/ui/Button";
+import CTASection from "@/components/home/CTASection";
+import styles from "@/styles/InnerPage.module.scss";
 import { FAQ_ITEMS } from "@/data/faq";
 import { buildPageMetadata } from "@/lib/seo";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
@@ -27,14 +28,24 @@ const CATEGORY_ORDER = [
 export default function FAQPage() {
   return (
     <>
-      <PageBanner
-        title="Frequently Asked Questions"
-        description="Structured answers covering our software & digital solutions, customized hardware engineering, project workflows, and quotation intake."
+      <PageHero
+        label="FREQUENTLY ASKED QUESTIONS"
+        titlePrefix="Clear Answers for"
+        titleHighlight="Every Requirement."
+        description="Structured answers covering our Software & Digital Solutions, customized Hardware & Engineering capabilities, project workflow, and quotation requests."
+        imageSrc="/images/company/faq-illustration.png"
+        imageAlt="FAQ overview illustration covering software and hardware engineering support"
+        actions={
+          <Button href="/request-quote" variant="primary">
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRightIcon size={16} />
+          </Button>
+        }
       />
 
       <section className={styles.section}>
         <Container>
-          <div style={{ maxWidth: 880, display: "flex", flexDirection: "column", gap: 36 }}>
+          <div style={{ maxWidth: 880, display: "flex", flexDirection: "column", gap: 40 }}>
             {CATEGORY_ORDER.map((category) => {
               const items = FAQ_ITEMS.filter((item) => item.category === category);
               if (items.length === 0) return null;
@@ -46,26 +57,18 @@ export default function FAQPage() {
               );
             })}
           </div>
-
-          <div className={styles.ctaBanner} style={{ marginTop: 56 }}>
-            <div>
-              <h2 className={styles.ctaTitle}>Need Additional Details?</h2>
-              <p className={styles.ctaText}>
-                Reach out to our team directly or submit a custom project quotation request.
-              </p>
-            </div>
-            <div className={styles.ctaActions}>
-              <Button href="/request-quote" variant="white">
-                <span>Request a Quote</span>
-                <ArrowUpRightIcon size={16} />
-              </Button>
-              <Button href="/contact" variant="dark">
-                Contact Us
-              </Button>
-            </div>
-          </div>
         </Container>
       </section>
+
+      <CTASection
+        title="Need Additional Project Details?"
+        description="Reach out to our team directly or share your requirements for a tailored technical quotation."
+        primaryLabel="Let's Talk"
+        primaryHref="/request-quote"
+        secondaryLabel="Contact Us"
+        secondaryHref="/contact"
+        surface="muted"
+      />
     </>
   );
 }

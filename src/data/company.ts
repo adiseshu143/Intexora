@@ -46,21 +46,21 @@ export const COMPANY_INFO: CompanyInfo = {
     ],
   },
   about: {
-    label: "About Intexora",
+    label: "ABOUT INTEXORA",
     heading: "Digital Innovation Meets Intelligent Engineering",
     verifiedSummary:
       "INTEXORA Global operates at the intersection of creative digital product design and practical engineering—helping organizations bring customized websites, applications, connected IoT devices, and tailored hardware systems from concept to real-world deployment.",
     proposedPositioning:
-      "Note: Proposed corporate overview aligned with company solution categories. Mission, vision, values, and founding milestones await official company sign-off.",
-    image: "/images/company/about-architecture.jpg",
-    imageAlt: "Modern corporate glass architecture representing Intexora Global",
+      "By uniting software product design with embedded electronics and mechanical engineering, Intexora Global eliminates handoff gaps between physical hardware teams and customer-facing digital interfaces.",
+    image: "/images/company/about-hero-3d.png",
+    imageAlt:
+      "3D orange and white composition combining laptop UI, mobile interface, embedded circuit board, and IoT module",
     pillars: [
       {
         id: "mission",
         title: "Our Mission",
         description:
           "Deliver practical software platforms and customized engineering products tailored around clear client requirements and measurable utility.",
-        statusNote: "Proposed draft — pending official company confirmation",
         icon: "target",
       },
       {
@@ -68,7 +68,6 @@ export const COMPANY_INFO: CompanyInfo = {
         title: "Our Vision",
         description:
           "Bridge creative digital experiences and intelligent hardware engineering under one reliable technology partner.",
-        statusNote: "Proposed draft — pending official company confirmation",
         icon: "eye",
       },
       {
@@ -76,7 +75,6 @@ export const COMPANY_INFO: CompanyInfo = {
         title: "Our Values",
         description:
           "Requirement Clarity, Engineering Discipline, Transparent Communication, and Purposeful Design.",
-        statusNote: "Proposed draft — pending official company confirmation",
         icon: "diamond",
       },
     ],

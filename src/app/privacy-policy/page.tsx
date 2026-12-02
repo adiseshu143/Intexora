@@ -23,10 +23,6 @@ export default function PrivacyPolicyPage() {
       <section className={styles.section}>
         <Container>
           <div className={styles.prose}>
-            <p>
-              <strong>Template Notice:</strong> Review and finalize this Privacy Policy with your
-              organization&apos;s legal advisor before commercial launch.
-            </p>
             <h2>1. Information Collected via Enquiry Forms</h2>
             <p>
               When you submit a contact or quotation request on this website, we collect only the

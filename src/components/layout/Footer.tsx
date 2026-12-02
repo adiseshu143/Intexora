@@ -88,8 +88,7 @@ export default function Footer() {
               )}
               {(!COMPANY_INFO.contact.phone || !COMPANY_INFO.contact.address) && (
                 <p className={styles.pendingNote}>
-                  Phone, office address, and social links will be displayed once verified by Intexora
-                  Global.
+                  Direct project enquiries &amp; quotations available via email or our enquiry form.
                 </p>
               )}
             </address>
