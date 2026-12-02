@@ -1,0 +1,109 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+
+  @media (max-width: 480px) {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.sm {
+  padding: 10px 18px;
+  font-size: 0.875rem;
+}
+
+.md {
+  padding: 13px 24px;
+  font-size: 0.9375rem;
+}
+
+.lg {
+  padding: 15px 28px;
+  font-size: 1rem;
+}
+
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.outline {
+  background-color: var(--color-white);
+  color: var(--color-heading);
+  border-color: var(--color-border);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+  }
+}
+
+.outlineOrange {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+}
+
+.white {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border-color: var(--color-white);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+}
+
+.dark {
+  background-color: var(--color-heading);
+  color: var(--color-white);
+  border-color: var(--color-heading);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-footer);
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}

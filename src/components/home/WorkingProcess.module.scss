@@ -1,0 +1,129 @@
+.section {
+  padding: 72px 0;
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+
+  @media (max-width: 768px) {
+    padding: 56px 0;
+  }
+}
+
+.timeline {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 1180px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+.stepCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 720px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+
+  @media (max-width: 720px) {
+    margin-bottom: 0;
+  }
+}
+
+.iconCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border: 1px solid #ffd8bd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepNum {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-primary-accessible);
+
+  @media (max-width: 720px) {
+    display: none;
+  }
+}
+
+.mobileNum {
+  display: none;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-primary-accessible);
+  margin-bottom: 4px;
+
+  @media (max-width: 720px) {
+    display: block;
+  }
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 6px;
+}
+
+.desc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-body);
+}
+
+.connector {
+  position: absolute;
+  top: 34px;
+  right: -13px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 1180px) {
+    display: none;
+  }
+}

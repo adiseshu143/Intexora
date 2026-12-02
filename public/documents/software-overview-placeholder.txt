@@ -1,0 +1,13 @@
+POSITIVUS — SOFTWARE SOLUTION OVERVIEW (PLACEHOLDER DOCUMENT)
+================================================================
+
+This placeholder specification file demonstrates the downloadable product brochure slot.
+Replace this file in public/documents/ with your approved PDF brochure and update the URL
+inside src/data/software-products.ts.
+
+Sections to include in your final PDF brochure:
+1. Executive Overview & Use Cases
+2. Core Modules & Dashboard Capabilities
+3. Supported Integrations & APIs
+4. Security, Compliance & Deployment Options
+5. Licensing & Onboarding Support

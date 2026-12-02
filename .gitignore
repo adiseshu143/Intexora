@@ -1,2 +1,24 @@
+# Dependencies
 node_modules/
+
+# Next.js build outputs
 .next/
+out/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Environment variables (keep template committed)
+.env
+.env.*
+!.env.example
+
+# Vercel & deployment artifacts
+.vercel
+
+# Logs & OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

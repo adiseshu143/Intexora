@@ -1,0 +1,13 @@
+POSITIVUS — HARDWARE TECHNICAL DATASHEET (PLACEHOLDER DOCUMENT)
+==================================================================
+
+This placeholder datasheet demonstrates the downloadable hardware specification slot.
+Replace this file in public/documents/ with your verified PDF datasheet and update the URL
+inside src/data/hardware-products.ts.
+
+Sections to include in your final PDF datasheet:
+1. Model Number & Manufacturer Reference
+2. Physical Dimensions & Enclosure Rating
+3. Connectivity, Power & Interface Specifications
+4. Environmental Operating Range & Certifications
+5. Compatibility Matrix & Warranty Terms

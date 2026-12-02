@@ -1,0 +1,48 @@
+.section {
+  padding: 48px 0 16px;
+  background-color: var(--color-white);
+}
+
+.banner {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: 44px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    padding: 32px 24px;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.title {
+  color: var(--color-white);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  margin-bottom: 8px;
+}
+
+.desc {
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 600px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
