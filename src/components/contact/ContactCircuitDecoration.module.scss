@@ -1,0 +1,88 @@
+.tracesLayer {
+  position: absolute;
+  top: -54px;
+  right: -36px;
+  width: 310px;
+  height: 274px;
+  pointer-events: none;
+  z-index: 1;
+
+  @media (max-width: 1180px) {
+    width: 260px;
+    height: 230px;
+    top: -42px;
+    right: -22px;
+  }
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.tracesSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chipLayer {
+  position: absolute;
+  top: -54px;
+  right: -36px;
+  width: 310px;
+  height: 274px;
+  pointer-events: none;
+  z-index: 4;
+
+  @media (max-width: 1180px) {
+    width: 260px;
+    height: 230px;
+    top: -42px;
+    right: -22px;
+  }
+
+  @media (max-width: 767px) {
+    width: 110px;
+    height: 95px;
+    top: -28px;
+    right: -8px;
+  }
+
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+.chipWrap {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  width: 132px;
+  height: 114px;
+
+  @media (max-width: 1180px) {
+    width: 108px;
+    height: 94px;
+    top: 20px;
+    right: 18px;
+  }
+
+  @media (max-width: 767px) {
+    width: 82px;
+    height: 70px;
+    top: 6px;
+    right: 8px;
+  }
+}
+
+.miniNode {
+  position: absolute;
+  bottom: 72px;
+  right: -2px;
+  width: 34px;
+  height: 30px;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}

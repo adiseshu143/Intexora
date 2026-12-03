@@ -51,8 +51,12 @@ export interface WhyChooseItem {
 
 export interface IndustryItem {
   id: string;
+  number: string;
   name: string;
+  shortTitle: string;
   description: string;
+  imageSrc: string;
+  imageAlt: string;
   icon: "monitor" | "home" | "cpu" | "factory" | "zap" | "briefcase";
   relatedSolutionHref: string;
   relatedSolutionLabel: string;

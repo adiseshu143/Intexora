@@ -1,0 +1,23 @@
+.carouselShell {
+  width: 100%;
+  margin-top: 28px;
+  outline: none;
+
+  &:focus-visible .stage {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
+    border-radius: var(--radius-lg);
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 22px;
+  }
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+  touch-action: pan-y;
+}

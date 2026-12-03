@@ -8,18 +8,24 @@ interface ContactFormProps {
   defaultCategory?: SolutionCategory;
   defaultSolutionSlug?: string;
   compact?: boolean;
+  submitLabel?: string;
+  supportingMessage?: string;
 }
 
 export default function ContactForm({
   defaultCategory = "software",
   defaultSolutionSlug = "",
   compact = false,
+  submitLabel,
+  supportingMessage,
 }: ContactFormProps) {
   return (
     <QuoteRequestForm
       defaultCategory={defaultCategory}
       defaultSolutionSlug={defaultSolutionSlug}
       compact={compact}
+      submitLabel={submitLabel}
+      supportingMessage={supportingMessage}
     />
   );
 }

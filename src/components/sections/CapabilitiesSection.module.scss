@@ -1,0 +1,86 @@
+.section {
+  padding: 84px 0;
+  background-color: var(--color-white);
+
+  @media (max-width: 1023px) {
+    padding: 64px 0;
+  }
+
+  @media (max-width: 640px) {
+    padding: 48px 0;
+  }
+}
+
+.headerBlock {
+  max-width: 850px;
+  margin: 0 auto 44px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 767px) {
+    margin-bottom: 32px;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: 10px;
+}
+
+.heading {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: var(--color-heading);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-body);
+  max-width: 680px;
+}
+
+/* Exact 3x3 Asymmetric Bento Grid */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(190px, auto) minmax(190px, auto) minmax(190px, auto);
+  grid-template-areas:
+    "customized integration integration"
+    "customized customer cross"
+    "quality quality communication";
+  gap: 20px;
+
+  @media (max-width: 1023px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "integration integration"
+      "customized customer"
+      "cross communication"
+      "quality quality";
+    gap: 18px;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "customized"
+      "integration"
+      "customer"
+      "cross"
+      "quality"
+      "communication";
+    gap: 16px;
+  }
+}

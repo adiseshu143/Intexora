@@ -15,7 +15,7 @@ export const COMPANY_INFO: CompanyInfo = {
   description:
     "Intexora Global brings together software development, creative design, connected technologies, and customized engineering solutions to transform ideas into practical digital and physical products.",
   footerDescription:
-    "Intexora Global delivers software & digital platforms alongside connected hardware & engineering solutions built around real-world business requirements.",
+    "Intexora Global brings together digital innovation and intelligent engineering to deliver customized software and hardware solutions for real-world business needs.",
   copyrightText: "© 2026 INTEXORA Global. All rights reserved.",
   verificationNotes: [
     "Verified from intexoraglobal.com: Company name (INTEXORA Global), wordmark style (INTEXORA.), primary email (contact@intexoraglobal.com), and 2026 copyright notice.",

@@ -2,12 +2,28 @@ import React from "react";
 import styles from "./Badge.module.scss";
 import { cn } from "@/lib/utilities";
 
-interface BadgeProps {
-  children: React.ReactNode;
-  variant?: "orangeSoft" | "orangeSolid" | "neutral" | "dark";
-  className?: string;
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  variant?:
+    | "orangeSoft"
+    | "orangeSolid"
+    | "dark"
+    | "neutral"
+    | "orange"
+    | "soft"
+    | "outline";
 }
 
-export default function Badge({ children, variant = "orangeSoft", className }: BadgeProps) {
-  return <span className={cn(styles.badge, styles[variant], className)}>{children}</span>;
+export function Badge({
+  className,
+  variant = "orangeSoft",
+  children,
+  ...props
+}: BadgeProps) {
+  return (
+    <span className={cn(styles.badge, styles[variant], className)} {...props}>
+      {children}
+    </span>
+  );
 }
+
+export default Badge;

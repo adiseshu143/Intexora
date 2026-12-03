@@ -1,0 +1,136 @@
+.section {
+  padding: 84px 0;
+
+  @media (max-width: 1024px) {
+    padding: 64px 0;
+  }
+
+  @media (max-width: 640px) {
+    padding: 48px 0;
+  }
+}
+
+.surfaceMuted {
+  --rail-surface: var(--color-bg-secondary);
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.surfaceWhite {
+  --rail-surface: var(--color-white);
+  background-color: var(--color-white);
+}
+
+.headerBlock {
+  max-width: 760px;
+  margin: 0 auto 56px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    margin-bottom: 40px;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: 12px;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-heading);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.headingHighlight {
+  color: var(--color-primary);
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-body);
+}
+
+.exploreRow {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #ffd6ba;
+  background-color: var(--color-white);
+  color: var(--color-primary-accessible);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+}
+
+.exploreArrow {
+  transition: transform var(--transition-fast);
+}
+
+.exploreLink:hover .exploreArrow {
+  transform: translateX(3px);
+}
+
+.bottomCtaBox {
+  margin-top: 52px;
+  padding: 28px 34px;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    padding: 22px 20px;
+  }
+}
+
+.bottomCtaText {
+  max-width: 620px;
+}
+
+.bottomCtaHeading {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-heading);
+  margin-bottom: 6px;
+}
+
+.bottomCtaDesc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-body);
+}

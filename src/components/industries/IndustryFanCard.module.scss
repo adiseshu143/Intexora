@@ -1,0 +1,253 @@
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 24px;
+  overflow: hidden;
+  user-select: none;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.cardActive {
+  width: 374px;
+  height: 488px;
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-primary);
+  box-shadow: 0 18px 42px rgba(16, 24, 40, 0.1);
+  padding: 20px 22px 22px;
+  border-radius: 26px;
+
+  @media (max-width: 640px) {
+    padding: 18px 18px 20px;
+    border-radius: 22px;
+  }
+}
+
+.cardInactive {
+  width: 244px;
+  height: 356px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
+  padding: 16px 16px 18px;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 14px 30px rgba(255, 106, 0, 0.14);
+  }
+}
+
+.cardOuterTint {
+  background-color: #fff8f2;
+  border-color: #f4d8c4;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.numberBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberBadgeActive {
+  background-color: var(--color-primary-light);
+  border-color: #ffd6ba;
+  color: var(--color-primary-dark);
+}
+
+.iconBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconBadgeActive {
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.visualStage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.visualActive {
+  height: 44%;
+  min-height: 170px;
+  margin: 10px 0 12px;
+
+  @media (max-width: 640px) {
+    height: 41%;
+    min-height: 150px;
+    margin: 8px 0 10px;
+  }
+}
+
+.visualInactive {
+  flex: 1;
+  min-height: 132px;
+  margin: 10px 0 12px;
+}
+
+.imageBox {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.imageContain {
+  object-fit: contain;
+}
+
+.activeBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.copyGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activeTitle {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  color: var(--color-heading);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+
+  @media (max-width: 640px) {
+    font-size: 1.075rem;
+  }
+}
+
+.activeDesc {
+  font-size: 0.8875rem;
+  line-height: 1.58;
+  color: var(--color-body);
+}
+
+.ctaButton {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast);
+
+  &:hover {
+    background-color: var(--color-primary-dark);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-heading);
+    outline-offset: 2px;
+  }
+}
+
+.ctaArrow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ctaButton:hover .ctaArrow {
+  transform: translate(2px, -2px);
+}
+
+.inactiveBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.inactiveTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+.inactiveHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary-accessible);
+}
+
+.hintArrow {
+  transition: transform var(--transition-fast);
+}
+
+.cardInactive:hover .hintArrow {
+  transform: translateX(3px);
+}
+
+.selectTrigger {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: inherit;
+
+  &:focus-visible {
+    outline: 2.5px solid var(--color-primary);
+    outline-offset: -3px;
+  }
+}

@@ -6,21 +6,9 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import CTASection from "@/components/home/CTASection";
 import InteractiveProcessExplorer from "@/components/process/InteractiveProcessExplorer";
-import { PROCESS_STEPS } from "@/data/process";
-import { ProcessStep } from "@/types/company";
+import Timeline01 from "@/components/ui/Timeline01";
 import { buildPageMetadata } from "@/lib/seo";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  CheckCircleIcon,
-  CodeIcon,
-  CpuIcon,
-  LayersIcon,
-  LifeBuoyIcon,
-  PenToolIcon,
-  SearchIcon,
-  SendIcon,
-} from "@/components/ui/Icons";
+import { ArrowUpRightIcon, CpuIcon, LayersIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Development Process",
@@ -28,23 +16,6 @@ export const metadata: Metadata = buildPageMetadata({
     "Explore Intexora Global's six-stage software and hardware engineering lifecycle: Discover, Design, Develop, Test, Deliver, and Support.",
   path: "/our-process",
 });
-
-function StepIcon({ icon }: { icon: ProcessStep["icon"] }) {
-  switch (icon) {
-    case "search":
-      return <SearchIcon size={20} />;
-    case "pen-tool":
-      return <PenToolIcon size={20} />;
-    case "code":
-      return <CodeIcon size={20} />;
-    case "check-square":
-      return <CheckCircleIcon size={20} />;
-    case "send":
-      return <SendIcon size={20} />;
-    case "life-buoy":
-      return <LifeBuoyIcon size={20} />;
-  }
-}
 
 const SOFTWARE_PHASES = [
   {
@@ -132,25 +103,7 @@ export default function OurProcessPage() {
             <h2 className={styles.sectionTitle}>Six Connected Stages Across Every Build</h2>
           </div>
 
-          <div className={styles.connectedGrid}>
-            {PROCESS_STEPS.map((step, index) => (
-              <div key={step.number} className={styles.milestoneCard}>
-                <div className={styles.milestoneTop}>
-                  <span className={styles.milestoneIcon}>
-                    <StepIcon icon={step.icon} />
-                  </span>
-                  <span className={styles.milestoneNum}>Stage {step.number}</span>
-                  {index % 3 !== 2 && index < PROCESS_STEPS.length - 1 && (
-                    <span className={styles.horizontalConnector} aria-hidden="true">
-                      <ArrowRightIcon size={14} />
-                    </span>
-                  )}
-                </div>
-                <h3 className={styles.milestoneTitle}>{step.title}</h3>
-                <p className={styles.milestoneDesc}>{step.description}</p>
-              </div>
-            ))}
-          </div>
+          <Timeline01 variant="detailed" />
         </Container>
       </section>
 

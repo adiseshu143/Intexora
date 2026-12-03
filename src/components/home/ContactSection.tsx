@@ -1,96 +1,114 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
 import styles from "./ContactSection.module.scss";
 import Container from "@/components/ui/Container";
-import MotionReveal from "@/components/ui/MotionReveal";
 import ContactForm from "@/components/forms/ContactForm";
-import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
-import { COMPANY_INFO } from "@/data/company";
+import ContactInformation from "@/components/contact/ContactInformation";
+import {
+  ContactCircuitChip,
+  ContactCircuitTraces,
+} from "@/components/contact/ContactCircuitDecoration";
 
 export default function ContactSection() {
-  const { contact, officialWebsiteUrl } = COMPANY_INFO;
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+
+    const eyebrow = el.querySelector("[data-contact-eyebrow]");
+    const headline = el.querySelector("[data-contact-headline]");
+    const desc = el.querySelector("[data-contact-desc]");
+    const items = Array.from(el.querySelectorAll("[data-contact-item]"));
+    const formCard = el.querySelector("[data-contact-form]");
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      return;
+    }
+
+    const targets = [eyebrow, headline, desc, ...items, formCard].filter(Boolean);
+    gsap.set(targets, { opacity: 0, y: 18 });
+
+    let revealed = false;
+    const playEntrance = () => {
+      if (revealed) return;
+      revealed = true;
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      if (eyebrow) tl.to(eyebrow, { opacity: 1, y: 0, duration: 0.42 }, 0);
+      if (headline) tl.to(headline, { opacity: 1, y: 0, duration: 0.55 }, 0.06);
+      if (desc) tl.to(desc, { opacity: 1, y: 0, duration: 0.48 }, 0.14);
+      if (items.length > 0) {
+        tl.to(items, { opacity: 1, y: 0, duration: 0.44, stagger: 0.08 }, 0.2);
+      }
+      if (formCard) {
+        tl.to(formCard, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform" }, 0.12);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          playEntrance();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      gsap.killTweensOf(targets);
+    };
+  }, []);
 
   return (
-    <section className={styles.section} id="contact">
+    <section ref={sectionRef} className={styles.section} id="contact">
       <Container>
-        <MotionReveal>
-          <div className={styles.layout}>
-            <div>
-              <h2 className={styles.heading}>Discuss Your Project With Intexora Global</h2>
-              <p className={styles.description}>
-                Looking for custom website or application development, brand design, IoT systems, or
-                tailored electronic and mechanical hardware? Send your requirements below.
-              </p>
+        <div className={styles.layout}>
+          {/* Left 40%: Bold Typography, Peach Accent Circle, Description & Contact Timeline */}
+          <div className={styles.leftColumn}>
+            <div className={styles.eyebrowRow} data-contact-eyebrow>
+              <span className={styles.eyebrow}>CONTACT US</span>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
             </div>
 
-            <div className={styles.formBox}>
-              <ContactForm compact />
+            <div className={styles.headlineWrap} data-contact-headline>
+              <span className={styles.peachCircle} aria-hidden="true" />
+              <h2 className={styles.displayHeading}>
+                Let&apos;s Talk<span className={styles.orangeDot}>.</span>
+              </h2>
             </div>
 
-            <div className={styles.infoBox}>
-              <div className={styles.infoItem}>
-                <span className={styles.infoIcon}>
-                  <MailIcon size={18} />
-                </span>
-                <div>
-                  <div className={styles.infoLabel}>Official Email</div>
-                  <a href={`mailto:${contact.email}`} className={styles.infoValue}>
-                    {contact.email}
-                  </a>
-                </div>
-              </div>
+            <p className={styles.description} data-contact-desc>
+              Discuss your software, hardware, or engineering requirements with the{" "}
+              <strong className={styles.brandStrong}>INTEXORA Global</strong> team.
+              We&apos;re here to collaborate, plan, and build the right solution for your
+              business.
+            </p>
 
-              <div className={styles.infoItem}>
-                <span className={styles.infoIcon}>
-                  <GlobeIcon size={18} />
-                </span>
-                <div>
-                  <div className={styles.infoLabel}>Official Website</div>
-                  <a
-                    href={officialWebsiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.infoValue}
-                  >
-                    intexoraglobal.com
-                  </a>
-                </div>
-              </div>
-
-              {contact.phone && (
-                <div className={styles.infoItem}>
-                  <span className={styles.infoIcon}>
-                    <PhoneIcon size={18} />
-                  </span>
-                  <div>
-                    <div className={styles.infoLabel}>Phone</div>
-                    <a href={`tel:${contact.phone}`} className={styles.infoValue}>
-                      {contact.phone}
-                    </a>
-                  </div>
-                </div>
-              )}
-
-              {contact.address && (
-                <div className={styles.infoItem}>
-                  <span className={styles.infoIcon}>
-                    <MapPinIcon size={18} />
-                  </span>
-                  <div>
-                    <div className={styles.infoLabel}>Office Address</div>
-                    <div className={styles.infoValue}>{contact.address}</div>
-                  </div>
-                </div>
-              )}
-
-              {(!contact.phone || !contact.address) && (
-                <div className={styles.pendingBox}>
-                  <strong>Direct Project Coordination:</strong> Share your software, brand, or
-                  hardware requirements via email or the enquiry form for a prompt review.
-                </div>
-              )}
-            </div>
+            <ContactInformation />
           </div>
-        </MotionReveal>
+
+          {/* Right 60%: Floating White Enquiry Form Card + Animated Circuit Traces & 3D Microchip */}
+          <div className={styles.formStage} data-contact-form>
+            <ContactCircuitTraces />
+            <div className={styles.formCard}>
+              <ContactForm
+                compact
+                submitLabel="Send Message"
+                supportingMessage="Let's discuss your project requirements."
+              />
+            </div>
+            <ContactCircuitChip />
+          </div>
+        </div>
       </Container>
     </section>
   );

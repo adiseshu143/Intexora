@@ -1,0 +1,360 @@
+.card {
+  position: relative;
+  border-radius: 24px;
+  padding: 28px 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: default;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 340ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 1023px) {
+    padding: 24px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 22px 20px;
+    border-radius: 20px;
+    gap: 14px;
+  }
+}
+
+/* Explicit CSS Grid area mappings */
+.area_customized {
+  grid-area: customized;
+}
+
+.area_integration {
+  grid-area: integration;
+}
+
+.area_customer {
+  grid-area: customer;
+}
+
+.area_cross {
+  grid-area: cross;
+}
+
+.area_quality {
+  grid-area: quality;
+}
+
+.area_communication {
+  grid-area: communication;
+}
+
+/* Solid brand surface themes */
+.theme_white {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+
+  .indexPill {
+    background-color: #fff1e6;
+    color: var(--color-primary-dark);
+  }
+
+  .kickerText {
+    color: var(--color-primary-accessible);
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.theme_light_orange {
+  background-color: #fff1e6;
+  border: 1px solid #ffe0c7;
+
+  .indexPill {
+    background-color: var(--color-white);
+    color: var(--color-primary-dark);
+  }
+
+  .kickerText {
+    color: var(--color-primary-dark);
+  }
+
+  .footnote {
+    color: var(--color-primary-dark);
+    border-top-color: #ffd6ba;
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.theme_soft_peach {
+  background-color: #ffe8d6;
+  border: 1px solid #ffd4b3;
+
+  .indexPill {
+    background-color: var(--color-white);
+    color: var(--color-primary-dark);
+  }
+
+  .kickerText {
+    color: var(--color-primary-dark);
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.theme_light_gray {
+  background-color: #f6f7f9;
+  border: 1px solid var(--color-border);
+
+  .indexPill {
+    background-color: var(--color-white);
+    color: var(--color-heading);
+    border: 1px solid var(--color-border);
+  }
+
+  .kickerText {
+    color: var(--color-primary-accessible);
+  }
+
+  .footnote {
+    color: var(--color-heading);
+    border-top-color: #e2e8f0;
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.theme_orange {
+  background-color: #ea580c;
+  border: 1px solid #d94f00;
+
+  .indexPill {
+    background-color: var(--color-white);
+    color: #c2410c;
+  }
+
+  .kickerText {
+    color: #ffe8d6;
+  }
+
+  .title {
+    color: var(--color-white);
+  }
+
+  .description {
+    color: #fff7f2;
+  }
+
+  .footnote {
+    color: #ffe8d6;
+    border-top-color: #f47c3c;
+  }
+
+  &:hover {
+    border-color: #c2410c;
+  }
+}
+
+/* Typographic header & accents */
+.metaLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.indexPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kickerText {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.displayNumeralRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #ffd6ba;
+  padding-bottom: 14px;
+}
+
+.bigNumeral {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 4.2vw, 3.85rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: #f3b587;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.layoutDisplayTop {
+  justify-content: space-between;
+}
+
+.layoutAccentBar {
+  justify-content: space-between;
+}
+
+.layoutCornerNumeral {
+  justify-content: flex-start;
+
+  .bodyStack {
+    position: relative;
+    z-index: 2;
+    max-width: 92%;
+  }
+}
+
+.cornerWatermark {
+  position: absolute;
+  right: 16px;
+  bottom: -14px;
+  font-family: var(--font-heading);
+  font-size: 5.5rem;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: #f5cfb2;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cornerWatermark {
+  transform: translateY(-4px);
+}
+
+/* Split layout for wide featured horizontal cards (02 & 05) */
+.layoutSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: 28px;
+  padding: 28px 34px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 20px;
+  }
+}
+
+.splitLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.splitRight {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.variant_tall {
+  min-height: 396px;
+
+  @media (max-width: 1023px) {
+    min-height: 230px;
+  }
+
+  @media (max-width: 767px) {
+    min-height: 0;
+  }
+}
+
+.variant_wide {
+  min-height: 190px;
+
+  @media (max-width: 767px) {
+    min-height: 0;
+  }
+}
+
+.variant_compact {
+  min-height: 190px;
+
+  @media (max-width: 767px) {
+    min-height: 0;
+  }
+}
+
+.bodyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.titleFeatured {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.16;
+}
+
+.description {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.footnote {
+  display: inline-block;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.mailLink {
+  font-weight: 700;
+  color: var(--color-primary-accessible);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-primary-dark);
+  }
+}

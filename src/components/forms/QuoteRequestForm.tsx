@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import styles from "./FormStyles.module.scss";
 import Button from "@/components/ui/Button";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ArrowUpRightIcon, MessageSquareIcon } from "@/components/ui/Icons";
 import { SOFTWARE_SOLUTIONS } from "@/data/software-solutions";
 import { HARDWARE_SOLUTIONS } from "@/data/hardware-solutions";
 import { SolutionCategory } from "@/types/solution";
@@ -35,12 +35,16 @@ interface QuoteRequestFormProps {
   defaultCategory?: SolutionCategory;
   defaultSolutionSlug?: string;
   compact?: boolean;
+  submitLabel?: string;
+  supportingMessage?: string;
 }
 
 export default function QuoteRequestForm({
   defaultCategory = "software",
   defaultSolutionSlug = "",
   compact = false,
+  submitLabel = "Submit Project Enquiry",
+  supportingMessage,
 }: QuoteRequestFormProps) {
   const formLoadedAt = useRef<number>(Date.now());
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
@@ -346,12 +350,24 @@ export default function QuoteRequestForm({
       )}
 
       <div className={styles.submitRow}>
-        <Button type="submit" disabled={submitState.status === "loading"} size="md">
+        <Button
+          type="submit"
+          disabled={submitState.status === "loading"}
+          size="lg"
+          className={styles.submitButton}
+        >
           <span>
-            {submitState.status === "loading" ? "Submitting..." : "Submit Project Enquiry"}
+            {submitState.status === "loading" ? "Sending..." : submitLabel}
           </span>
-          <ArrowUpRightIcon size={16} />
+          <ArrowUpRightIcon size={16} className={styles.submitBtnArrow} />
         </Button>
+
+        {supportingMessage && (
+          <div className={styles.noteGroup}>
+            <MessageSquareIcon size={16} className={styles.noteIcon} />
+            <span className={styles.noteText}>{supportingMessage}</span>
+          </div>
+        )}
       </div>
     </form>
   );

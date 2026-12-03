@@ -6,6 +6,7 @@ import styles from "./AboutRiveAnimation.module.scss";
 
 RuntimeLoader.setWasmUrl("/wasm/rive.wasm");
 RuntimeLoader.setWasmFallbackUrl(null);
+Rive.suppressDeprecationWarnings = ["default-state-machine"];
 
 /**
  * Remaps non-orange chromatic blues/indigos/purples in the Rive frame
