@@ -13,7 +13,7 @@ export default function ContactInformation() {
       <div className={styles.item} data-contact-item>
         <span className={styles.dot} aria-hidden="true" />
         <span className={styles.iconBox} aria-hidden="true">
-          <MailIcon size={18} />
+          <MailIcon size={20} />
         </span>
         <div className={styles.textGroup}>
           <div className={styles.label}>Official Email</div>
@@ -26,7 +26,7 @@ export default function ContactInformation() {
       <div className={styles.item} data-contact-item>
         <span className={styles.dot} aria-hidden="true" />
         <span className={styles.iconBox} aria-hidden="true">
-          <GlobeIcon size={18} />
+          <GlobeIcon size={20} />
         </span>
         <div className={styles.textGroup}>
           <div className={styles.label}>Official Website</div>
@@ -44,7 +44,7 @@ export default function ContactInformation() {
       <div className={styles.item} data-contact-item>
         <span className={styles.dot} aria-hidden="true" />
         <span className={styles.iconBox} aria-hidden="true">
-          <MessageSquareIcon size={18} />
+          <MessageSquareIcon size={20} />
         </span>
         <div className={styles.textGroup}>
           <div className={styles.label}>Project Coordination</div>

@@ -1,65 +1,97 @@
 .section {
-  padding: 84px 0;
-  background-color: var(--color-white);
+  background-color: #f7f5f2;
+  border-top: 1px solid #e8e3dd;
+  border-bottom: 1px solid #e8e3dd;
+  padding: clamp(24px, 3.2dvh, 40px) 0;
+  overflow-x: clip;
 
-  @media (max-width: 1023px) {
-    padding: 64px 0;
+  @media (min-width: 1024px) and (max-height: 780px) {
+    padding: 20px 0;
   }
 
+  @media (max-width: 767px) {
+    padding: 36px 0;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 3.2vw, 48px);
+
   @media (max-width: 640px) {
-    padding: 48px 0;
+    padding: 0 20px;
   }
 }
 
 .headerBlock {
-  max-width: 850px;
-  margin: 0 auto 44px;
+  max-width: 960px;
+  margin: 0 auto clamp(18px, 2.5dvh, 26px);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
 
+  @media (min-width: 1024px) and (max-height: 780px) {
+    margin-bottom: 16px;
+  }
+
   @media (max-width: 767px) {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 }
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-primary-dark);
-  margin-bottom: 10px;
+  color: var(--md-sys-color-primary);
+  margin-bottom: 6px;
 }
 
 .heading {
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.875rem, 2.5vw, 2.625rem);
   font-weight: 800;
-  color: var(--color-heading);
+  color: #111827;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  margin-bottom: 14px;
+  margin-bottom: clamp(8px, 1dvh, 11px);
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    font-size: clamp(1.875rem, 2.25vw, 2.25rem);
+    margin-bottom: 6px;
+  }
 }
 
 .description {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--color-body);
-  max-width: 680px;
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  line-height: 1.5;
+  color: #475569;
+  max-width: 700px;
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    font-size: 0.9375rem;
+    line-height: 1.44;
+  }
 }
 
-/* Exact 3x3 Asymmetric Bento Grid */
+/* Compact 3x3 Asymmetric Bento Grid */
 .bentoGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: minmax(190px, auto) minmax(190px, auto) minmax(190px, auto);
+  grid-template-rows: auto auto auto;
   grid-template-areas:
     "customized integration integration"
     "customized customer cross"
     "quality quality communication";
-  gap: 20px;
+  gap: clamp(12px, 1.35vw, 16px);
+
+  @media (min-width: 1024px) and (max-height: 780px) {
+    gap: 12px;
+  }
 
   @media (max-width: 1023px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,7 +101,7 @@
       "customized customer"
       "cross communication"
       "quality quality";
-    gap: 18px;
+    gap: 14px;
   }
 
   @media (max-width: 767px) {
@@ -81,6 +113,6 @@
       "cross"
       "quality"
       "communication";
-    gap: 16px;
+    gap: 12px;
   }
 }

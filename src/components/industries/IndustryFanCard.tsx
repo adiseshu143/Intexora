@@ -4,16 +4,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./IndustryFanCard.module.scss";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  BriefcaseIcon,
-  CpuIcon,
-  FactoryIcon,
-  HomeIcon,
-  MonitorIcon,
-  ZapIcon,
-} from "@/components/ui/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
+import { Icon, INDUSTRY_ICON_MAP } from "@/components/ui/icon";
 import { IndustryItem } from "@/types/company";
 import { cn } from "@/lib/utilities";
 
@@ -24,20 +16,8 @@ export function IndustryCategoryIcon({
   icon: IndustryItem["icon"];
   size?: number;
 }) {
-  switch (icon) {
-    case "monitor":
-      return <MonitorIcon size={size} />;
-    case "home":
-      return <HomeIcon size={size} />;
-    case "cpu":
-      return <CpuIcon size={size} />;
-    case "factory":
-      return <FactoryIcon size={size} />;
-    case "zap":
-      return <ZapIcon size={size} />;
-    case "briefcase":
-      return <BriefcaseIcon size={size} />;
-  }
+  const spec = INDUSTRY_ICON_MAP[icon] ?? INDUSTRY_ICON_MAP.monitor;
+  return <Icon name={spec.name} variant={spec.variant} size={size} animation="scale" />;
 }
 
 interface IndustryFanCardProps {

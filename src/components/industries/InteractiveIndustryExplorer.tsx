@@ -4,17 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import styles from "./InteractiveIndustryExplorer.module.scss";
 import Button from "@/components/ui/Button";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  BriefcaseIcon,
-  CheckCircleIcon,
-  CpuIcon,
-  FactoryIcon,
-  HomeIcon,
-  MonitorIcon,
-  ZapIcon,
-} from "@/components/ui/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import { Icon, INDUSTRY_ICON_MAP } from "@/components/ui/icon";
 import { INDUSTRIES } from "@/data/industries";
 import { IndustryItem } from "@/types/company";
 import { cn } from "@/lib/utilities";
@@ -120,20 +111,8 @@ const INDUSTRY_DETAILS: Record<string, IndustryDetail> = {
 };
 
 function IndustryIcon({ icon }: { icon: IndustryItem["icon"] }) {
-  switch (icon) {
-    case "monitor":
-      return <MonitorIcon size={20} />;
-    case "home":
-      return <HomeIcon size={20} />;
-    case "cpu":
-      return <CpuIcon size={20} />;
-    case "factory":
-      return <FactoryIcon size={20} />;
-    case "zap":
-      return <ZapIcon size={20} />;
-    case "briefcase":
-      return <BriefcaseIcon size={20} />;
-  }
+  const spec = INDUSTRY_ICON_MAP[icon] ?? INDUSTRY_ICON_MAP.monitor;
+  return <Icon name={spec.name} variant={spec.variant} size={20} animation="scale" />;
 }
 
 export default function InteractiveIndustryExplorer() {

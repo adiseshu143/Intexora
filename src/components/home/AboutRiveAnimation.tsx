@@ -92,14 +92,17 @@ export default function AboutRiveAnimation() {
 
     let riveInstance: Rive | null = null;
     let resizeObserver: ResizeObserver | null = null;
+    let visibilityObserver: IntersectionObserver | null = null;
     let rafId = 0;
     let active = true;
+    let isVisible = true;
+    let lastRemapMs = 0;
 
     const syncDimensions = () => {
       const rect = displayCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(320, Math.round(rect.width * dpr));
-      const h = Math.max(240, Math.round(rect.height * dpr));
+      const dpr = window.innerWidth <= 960 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(300, Math.round(rect.width * dpr));
+      const h = Math.max(220, Math.round(rect.height * dpr));
       if (displayCanvas.width !== w || displayCanvas.height !== h) {
         displayCanvas.width = w;
         displayCanvas.height = h;
@@ -111,17 +114,39 @@ export default function AboutRiveAnimation() {
       riveInstance?.resizeDrawingSurfaceToCanvas();
     };
 
-    const renderPaletteFrame = () => {
-      if (!active) return;
-      const w = sourceCanvas.width;
-      const h = sourceCanvas.height;
-      if (w > 0 && h > 0) {
-        const frame = sourceCtx.getImageData(0, 0, w, h);
-        remapFrameToIntexoraPalette(frame.data);
-        displayCtx.putImageData(frame, 0, 0);
+    const renderPaletteFrame = (now = performance.now()) => {
+      if (!active || !isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      if (now - lastRemapMs >= 34) {
+        lastRemapMs = now;
+        const w = sourceCanvas.width;
+        const h = sourceCanvas.height;
+        if (w > 0 && h > 0) {
+          const frame = sourceCtx.getImageData(0, 0, w, h);
+          remapFrameToIntexoraPalette(frame.data);
+          displayCtx.putImageData(frame, 0, 0);
+        }
       }
       if (!prefersReducedMotion) {
         rafId = window.requestAnimationFrame(renderPaletteFrame);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (!active) return;
+      if (document.hidden || !isVisible) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        riveInstance?.pause();
+      } else if (!prefersReducedMotion) {
+        riveInstance?.play();
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(renderPaletteFrame);
+        }
       }
     };
 
@@ -149,7 +174,7 @@ export default function AboutRiveAnimation() {
               }
             }
           }
-          window.setTimeout(renderPaletteFrame, 80);
+          window.setTimeout(() => renderPaletteFrame(), 60);
         },
       });
 
@@ -157,6 +182,16 @@ export default function AboutRiveAnimation() {
         syncDimensions();
       });
       resizeObserver.observe(displayCanvas);
+
+      visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          isVisible = Boolean(entries[0]?.isIntersecting);
+          handleVisibilityChange();
+        },
+        { threshold: 0.05 }
+      );
+      visibilityObserver.observe(displayCanvas);
+      document.addEventListener("visibilitychange", handleVisibilityChange);
     } catch {
       // Non-blocking fallback
     }
@@ -165,6 +200,8 @@ export default function AboutRiveAnimation() {
       active = false;
       if (rafId) window.cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
+      visibilityObserver?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       riveInstance?.cleanup();
     };
   }, []);

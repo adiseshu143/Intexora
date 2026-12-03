@@ -1,31 +1,53 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import { IMPACT_STATS } from "@/data/company";
 
 function CounterNumber({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!inView || shouldReduceMotion) {
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
       el.textContent = `${value}${suffix}`;
       return;
     }
-    const controls = animate(0, value, {
-      duration: 1.4,
-      ease: "easeOut",
-      onUpdate(latest) {
-        el.textContent = `${Math.round(latest)}${suffix}`;
+
+    let rafId = 0;
+    const runCount = () => {
+      const start = performance.now();
+      const duration = 1200;
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(value * eased)}${suffix}`;
+        if (progress < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          runCount();
+          observer.disconnect();
+        }
       },
-    });
-    return () => controls.stop();
-  }, [inView, value, suffix, shouldReduceMotion]);
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [value, suffix]);
 
   return (
     <span

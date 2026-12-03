@@ -25,31 +25,19 @@ function renderDescription(description: string, emailHighlight?: string) {
 
 export default function CapabilityBentoCard({ card }: BentoCardComponentProps) {
   const areaClass = styles[`area_${card.gridArea}`];
-  const variantClass = styles[`variant_${card.variant}`];
   const themeClass = styles[`theme_${card.theme.replace("-", "_")}`];
-  const layoutClass =
-    card.typoLayout === "split"
-      ? styles.layoutSplit
-      : card.typoLayout === "corner-numeral"
-        ? styles.layoutCornerNumeral
-        : card.typoLayout === "accent-bar"
-          ? styles.layoutAccentBar
-          : styles.layoutDisplayTop;
+  const isWideSplit = card.typoLayout === "split";
+  const isFeaturedOrange = card.theme === "orange";
 
-  const isFeatured = card.variant === "tall" || card.variant === "wide";
-
-  if (card.typoLayout === "split") {
+  if (isWideSplit) {
     return (
       <article
         data-bento-card
-        className={cn(styles.card, areaClass, variantClass, themeClass, layoutClass)}
+        className={cn(styles.card, areaClass, themeClass, styles.layoutSplit)}
       >
         <div className={styles.splitLeft}>
-          <div className={styles.metaLine}>
-            <span className={styles.indexPill}>{card.number}</span>
-            <span className={styles.kickerText}>{card.kicker}</span>
-          </div>
-          <h3 className={cn(styles.title, isFeatured && styles.titleFeatured)}>
+          <span className={styles.kickerText}>{card.kicker}</span>
+          <h3 className={cn(styles.title, isFeaturedOrange && styles.titleFeatured)}>
             {card.title}
           </h3>
         </div>
@@ -60,6 +48,10 @@ export default function CapabilityBentoCard({ card }: BentoCardComponentProps) {
           </p>
           {card.footnote && <span className={styles.footnote}>{card.footnote}</span>}
         </div>
+
+        <span className={styles.cornerWatermark} aria-hidden="true">
+          {card.number}
+        </span>
       </article>
     );
   }
@@ -67,39 +59,29 @@ export default function CapabilityBentoCard({ card }: BentoCardComponentProps) {
   return (
     <article
       data-bento-card
-      className={cn(styles.card, areaClass, variantClass, themeClass, layoutClass)}
+      className={cn(
+        styles.card,
+        areaClass,
+        themeClass,
+        styles.layoutStandard,
+        card.typoLayout === "display-top" && styles.layoutTallCard
+      )}
     >
       <div className={styles.topHeader}>
-        {card.typoLayout === "display-top" ? (
-          <div className={styles.displayNumeralRow}>
-            <span className={styles.bigNumeral} aria-hidden="true">
-              {card.number}
-            </span>
-            <span className={styles.kickerText}>{card.kicker}</span>
-          </div>
-        ) : (
-          <div className={styles.metaLine}>
-            <span className={styles.indexPill}>{card.number}</span>
-            <span className={styles.kickerText}>{card.kicker}</span>
-          </div>
-        )}
+        <span className={styles.kickerText}>{card.kicker}</span>
       </div>
 
       <div className={styles.bodyStack}>
-        <h3 className={cn(styles.title, isFeatured && styles.titleFeatured)}>
-          {card.title}
-        </h3>
+        <h3 className={styles.title}>{card.title}</h3>
         <p className={styles.description}>
           {renderDescription(card.description, card.emailHighlight)}
         </p>
         {card.footnote && <span className={styles.footnote}>{card.footnote}</span>}
       </div>
 
-      {card.typoLayout === "corner-numeral" && (
-        <span className={styles.cornerWatermark} aria-hidden="true">
-          {card.number}
-        </span>
-      )}
+      <span className={styles.cornerWatermark} aria-hidden="true">
+        {card.number}
+      </span>
     </article>
   );
 }

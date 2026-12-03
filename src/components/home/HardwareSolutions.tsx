@@ -14,7 +14,6 @@ export default function HardwareSolutions() {
       ctaHref="/solutions/hardware"
       items={items}
       surface="muted"
-      showQuoteButton
     />
   );
 }

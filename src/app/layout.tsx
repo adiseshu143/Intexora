@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "@/styles/globals.scss";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FontAwesomeLoader from "@/components/layout/FontAwesomeLoader";
 import { COMPANY_INFO } from "@/data/company";
 import { SITE_URL } from "@/lib/seo";
 
@@ -10,14 +11,14 @@ const plusJakarta = localFont({
   src: "./fonts/PlusJakartaSans-latin.woff2",
   weight: "400 800",
   variable: "--font-plus-jakarta",
-  display: "swap",
+  display: "optional",
 });
 
 const inter = localFont({
   src: "./fonts/Inter-latin.woff2",
   weight: "400 700",
   variable: "--font-inter",
-  display: "swap",
+  display: "optional",
 });
 
 export const metadata: Metadata = {
@@ -56,6 +57,14 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
+      <head>
+        <link
+          rel="preconnect"
+          href="https://cdnjs.cloudflare.com"
+          crossOrigin="anonymous"
+        />
+        <FontAwesomeLoader />
+      </head>
       <body>
         <script
           type="application/ld+json"

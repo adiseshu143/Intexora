@@ -97,7 +97,7 @@ export const CAPABILITY_CARDS: CapabilityCardProps[] = [
     footnote: "STRUCTURED PRE-HANDOVER QA",
     gridArea: "quality",
     variant: "wide",
-    theme: "light-gray",
+    theme: "white",
     typoLayout: "split",
   },
   {

@@ -3,7 +3,18 @@ import Link from "next/link";
 import styles from "./Button.module.scss";
 import { cn } from "@/lib/utilities";
 
-export type ButtonVariant = "primary" | "outline" | "outlineOrange" | "white" | "dark";
+export type ButtonVariant =
+  | "primary"
+  | "filled"
+  | "tonal"
+  | "outline"
+  | "outlined"
+  | "outlineOrange"
+  | "text"
+  | "elevated"
+  | "white"
+  | "dark";
+
 export type ButtonSize = "sm" | "md" | "lg";
 
 interface BaseButtonProps {
@@ -29,6 +40,29 @@ type NativeButtonProps = BaseButtonProps &
 
 export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
+function resolveVariantClass(variant: ButtonVariant): string {
+  switch (variant) {
+    case "primary":
+    case "filled":
+      return styles.filled;
+    case "tonal":
+      return styles.tonal;
+    case "outline":
+    case "outlined":
+      return styles.outlined;
+    case "outlineOrange":
+      return styles.outlineOrange;
+    case "text":
+      return styles.text;
+    case "elevated":
+      return styles.elevated;
+    case "white":
+      return styles.white;
+    case "dark":
+      return styles.dark;
+  }
+}
+
 export default function Button(props: ButtonProps) {
   const {
     children,
@@ -40,7 +74,7 @@ export default function Button(props: ButtonProps) {
 
   const classes = cn(
     styles.button,
-    styles[variant],
+    resolveVariantClass(variant),
     styles[size],
     fullWidth && styles.fullWidth,
     className

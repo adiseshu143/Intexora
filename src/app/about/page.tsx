@@ -15,17 +15,15 @@ import { buildPageMetadata } from "@/lib/seo";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  CheckCircleIcon,
   CpuIcon,
   DiamondIcon,
   EyeIcon,
   LayersIcon,
-  MessageSquareIcon,
   PenToolIcon,
-  ShieldIcon,
   SolutionIcon,
   TargetIcon,
 } from "@/components/ui/Icons";
+import { Icon, STRENGTH_ICON_MAP } from "@/components/ui/icon";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Intexora Global",
@@ -39,20 +37,8 @@ function StrengthIcon({
 }: {
   icon: "layers" | "cpu" | "target" | "shield" | "check" | "message";
 }) {
-  switch (icon) {
-    case "layers":
-      return <LayersIcon size={20} />;
-    case "cpu":
-      return <CpuIcon size={20} />;
-    case "target":
-      return <TargetIcon size={20} />;
-    case "shield":
-      return <ShieldIcon size={20} />;
-    case "check":
-      return <CheckCircleIcon size={20} />;
-    case "message":
-      return <MessageSquareIcon size={20} />;
-  }
+  const spec = STRENGTH_ICON_MAP[icon] ?? STRENGTH_ICON_MAP.target;
+  return <Icon name={spec.name} variant={spec.variant} size={20} animation="scale" />;
 }
 
 export default function AboutPage() {

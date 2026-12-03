@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
 
 interface FooterMotionProps {
   children: React.ReactNode;
@@ -17,24 +16,27 @@ export default function FooterMotion({ children }: FooterMotionProps) {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) return;
 
-    const card = el.querySelector("[data-footer-card]");
-    const watermark = el.querySelector("[data-footer-watermark]");
+    const card = el.querySelector<HTMLElement>("[data-footer-card]");
+    const watermark = el.querySelector<HTMLElement>("[data-footer-watermark]");
     if (!card || !watermark) return;
 
     let animated = false;
-
     const runReveal = () => {
       if (animated) return;
       animated = true;
-      gsap.fromTo(
-        card,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", clearProps: "transform" }
+      card.animate(
+        [
+          { opacity: 0.92, transform: "translate3d(0, 14px, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ],
+        { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
       );
-      gsap.fromTo(
-        watermark,
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.65, delay: 0.08, ease: "power3.out", clearProps: "transform" }
+      watermark.animate(
+        [
+          { opacity: 0.92, transform: "translate3d(0, 12px, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ],
+        { duration: 550, delay: 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
       );
     };
 
@@ -55,11 +57,7 @@ export default function FooterMotion({ children }: FooterMotionProps) {
     );
     observer.observe(el);
 
-    return () => {
-      observer.disconnect();
-      gsap.killTweensOf(card);
-      gsap.killTweensOf(watermark);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return <div ref={containerRef}>{children}</div>;

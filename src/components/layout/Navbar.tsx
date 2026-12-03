@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Navbar.module.scss";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import IconButton from "@/components/ui/IconButton";
 import {
   ArrowUpRightIcon,
   ChevronDownIcon,
@@ -24,12 +25,47 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const megaContainerRef = useRef<HTMLLIElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navLinks = getDesktopNavLinks();
 
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openMegaMenu = useCallback(() => {
+    clearCloseTimer();
+    setMegaOpen(true);
+  }, [clearCloseTimer]);
+
+  const closeMegaMenuImmediate = useCallback(() => {
+    clearCloseTimer();
+    setMegaOpen(false);
+  }, [clearCloseTimer]);
+
+  const scheduleCloseMegaMenu = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setMegaOpen(false);
+      closeTimerRef.current = null;
+    }, 280);
+  }, [clearCloseTimer]);
+
   useEffect(() => {
+    clearCloseTimer();
     setMegaOpen(false);
     setMobileOpen(false);
-  }, [pathname]);
+  }, [pathname, clearCloseTimer]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -37,13 +73,13 @@ export default function Navbar() {
         megaContainerRef.current &&
         !megaContainerRef.current.contains(event.target as Node)
       ) {
-        setMegaOpen(false);
+        closeMegaMenuImmediate();
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (megaOpen) {
-          setMegaOpen(false);
+          closeMegaMenuImmediate();
           triggerRef.current?.focus();
         }
         setMobileOpen(false);
@@ -55,7 +91,7 @@ export default function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [megaOpen]);
+  }, [megaOpen, closeMegaMenuImmediate]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -92,8 +128,19 @@ export default function Navbar() {
                       key={item.href}
                       ref={megaContainerRef}
                       className={styles.navItem}
-                      onMouseEnter={() => setMegaOpen(true)}
-                      onMouseLeave={() => setMegaOpen(false)}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "touch") openMegaMenu();
+                      }}
+                      onPointerLeave={(e) => {
+                        if (e.pointerType !== "touch") scheduleCloseMegaMenu();
+                      }}
+                      onFocus={() => clearCloseTimer()}
+                      onBlur={(e) => {
+                        const nextTarget = e.relatedTarget as Node | null;
+                        if (!nextTarget || !megaContainerRef.current?.contains(nextTarget)) {
+                          closeMegaMenuImmediate();
+                        }
+                      }}
                     >
                       <button
                         ref={triggerRef}
@@ -101,7 +148,11 @@ export default function Navbar() {
                         className={cn(styles.dropdownTrigger, active && styles.active)}
                         aria-expanded={megaOpen}
                         aria-haspopup="menu"
-                        onClick={() => setMegaOpen((prev) => !prev)}
+                        aria-controls="solutions-mega-menu"
+                        onClick={() => {
+                          clearCloseTimer();
+                          setMegaOpen((prev) => !prev);
+                        }}
                       >
                         <span>{item.label}</span>
                         <ChevronDownIcon
@@ -110,7 +161,12 @@ export default function Navbar() {
                         />
                       </button>
 
-                      {megaOpen && <SolutionsMegaMenu onSelect={() => setMegaOpen(false)} />}
+                      {megaOpen && (
+                        <SolutionsMegaMenu
+                          id="solutions-mega-menu"
+                          onSelect={closeMegaMenuImmediate}
+                        />
+                      )}
                     </li>
                   );
                 }
@@ -138,15 +194,16 @@ export default function Navbar() {
               </Button>
             </div>
 
-            <button
-              type="button"
+            <IconButton
               className={styles.menuButton}
+              variant="outlined"
+              size="md"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
             >
               {mobileOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
-            </button>
+            </IconButton>
           </div>
         </div>
       </Container>

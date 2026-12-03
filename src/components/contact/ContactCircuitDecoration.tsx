@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
 import styles from "./ContactCircuitDecoration.module.scss";
 
 export function ContactCircuitTraces() {
@@ -12,55 +11,62 @@ export function ContactCircuitTraces() {
     if (!svg) return;
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    if (mq.matches || window.innerWidth < 768) return;
 
-    const paths = Array.from(svg.querySelectorAll<SVGPathElement>("[data-trace-path]"));
-    const nodes = Array.from(svg.querySelectorAll<SVGCircleElement>("[data-trace-node]"));
+    let cancelled = false;
+    let revertFn: (() => void) | undefined;
 
-    paths.forEach((p) => {
-      const len = p.getTotalLength();
-      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-    });
+    const init = async () => {
+      const { default: gsap } = await import("gsap");
+      if (cancelled) return;
 
-    const ctx = gsap.context(() => {
-      const animateDraw = () => {
+      const paths = Array.from(svg.querySelectorAll<SVGPathElement>("[data-trace-path]"));
+      const nodes = Array.from(svg.querySelectorAll<SVGCircleElement>("[data-trace-node]"));
+
+      paths.forEach((p) => {
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      const ctx = gsap.context(() => {
         gsap.to(paths, {
           strokeDashoffset: 0,
           duration: 1.05,
           stagger: 0.08,
           ease: "power2.out",
         });
-      };
 
-      const rect = svg.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 120) {
-        animateDraw();
-      } else {
-        const obs = new IntersectionObserver(
-          (entries) => {
-            if (entries[0]?.isIntersecting) {
-              animateDraw();
-              obs.disconnect();
-            }
-          },
-          { threshold: 0.1 }
-        );
-        obs.observe(svg);
-      }
+        if (nodes.length > 0) {
+          gsap.to(nodes, {
+            scale: 1.24,
+            opacity: 0.65,
+            transformOrigin: "center center",
+            duration: 1.45,
+            stagger: { each: 0.28, repeat: -1, yoyo: true },
+            ease: "sine.inOut",
+          });
+        }
+      }, svg);
 
-      if (nodes.length > 0) {
-        gsap.to(nodes, {
-          scale: 1.24,
-          opacity: 0.65,
-          transformOrigin: "center center",
-          duration: 1.45,
-          stagger: { each: 0.28, repeat: -1, yoyo: true },
-          ease: "sine.inOut",
-        });
-      }
-    }, svg);
+      revertFn = () => ctx.revert();
+    };
 
-    return () => ctx.revert();
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          obs.disconnect();
+          void init();
+        }
+      },
+      { rootMargin: "220px 0px" }
+    );
+    obs.observe(svg);
+
+    return () => {
+      cancelled = true;
+      obs.disconnect();
+      revertFn?.();
+    };
   }, []);
 
   return (
@@ -131,19 +137,22 @@ export function ContactCircuitChip() {
     const el = chipRef.current;
     if (!el) return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    if (mq.matches || window.innerWidth <= 480) return;
 
-    const ctx = gsap.context(() => {
-      gsap.to(el, {
-        y: -5,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-    }, el);
+    const anim = el.animate(
+      [
+        { transform: "translate3d(0, 0, 0)" },
+        { transform: "translate3d(0, -5px, 0)" },
+      ],
+      {
+        duration: 2600,
+        iterations: Infinity,
+        direction: "alternate",
+        easing: "ease-in-out",
+      }
+    );
 
-    return () => ctx.revert();
+    return () => anim.cancel();
   }, []);
 
   return (

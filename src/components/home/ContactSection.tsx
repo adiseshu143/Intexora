@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
 import styles from "./ContactSection.module.scss";
 import Container from "@/components/ui/Container";
 import ContactForm from "@/components/forms/ContactForm";
@@ -21,34 +20,34 @@ export default function ContactSection() {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) return;
 
-    const eyebrow = el.querySelector("[data-contact-eyebrow]");
-    const headline = el.querySelector("[data-contact-headline]");
-    const desc = el.querySelector("[data-contact-desc]");
-    const items = Array.from(el.querySelectorAll("[data-contact-item]"));
-    const formCard = el.querySelector("[data-contact-form]");
+    const eyebrow = el.querySelector<HTMLElement>("[data-contact-eyebrow]");
+    const headline = el.querySelector<HTMLElement>("[data-contact-headline]");
+    const desc = el.querySelector<HTMLElement>("[data-contact-desc]");
+    const items = Array.from(el.querySelectorAll<HTMLElement>("[data-contact-item]"));
+    const formCard = el.querySelector<HTMLElement>("[data-contact-form]");
 
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92) {
       return;
     }
 
-    const targets = [eyebrow, headline, desc, ...items, formCard].filter(Boolean);
-    gsap.set(targets, { opacity: 0, y: 18 });
+    const targets = [eyebrow, headline, desc, ...items, formCard].filter(
+      (n): n is HTMLElement => Boolean(n)
+    );
+    targets.forEach((n) => {
+      n.style.opacity = "0";
+      n.style.transform = "translate3d(0, 14px, 0)";
+    });
 
     let revealed = false;
     const playEntrance = () => {
       if (revealed) return;
       revealed = true;
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      if (eyebrow) tl.to(eyebrow, { opacity: 1, y: 0, duration: 0.42 }, 0);
-      if (headline) tl.to(headline, { opacity: 1, y: 0, duration: 0.55 }, 0.06);
-      if (desc) tl.to(desc, { opacity: 1, y: 0, duration: 0.48 }, 0.14);
-      if (items.length > 0) {
-        tl.to(items, { opacity: 1, y: 0, duration: 0.44, stagger: 0.08 }, 0.2);
-      }
-      if (formCard) {
-        tl.to(formCard, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform" }, 0.12);
-      }
+      targets.forEach((n, idx) => {
+        n.style.transition = `opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * 45}ms, transform 440ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * 45}ms`;
+        n.style.opacity = "1";
+        n.style.transform = "translate3d(0, 0, 0)";
+      });
     };
 
     const observer = new IntersectionObserver(
@@ -58,14 +57,11 @@ export default function ContactSection() {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     observer.observe(el);
 
-    return () => {
-      observer.disconnect();
-      gsap.killTweensOf(targets);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (

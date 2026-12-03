@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./SolutionCard.module.scss";
 import { Solution } from "@/types/solution";
-import { ArrowRightIcon, SolutionIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/utilities";
 
 interface SolutionCardProps {
@@ -44,7 +44,7 @@ export default function SolutionCard({
             variant === "bentoLarge"
               ? "(max-width: 768px) 100vw, 420px"
               : variant === "compact"
-                ? "(max-width: 768px) 85vw, 340px"
+                ? "(max-width: 640px) 280px, (max-width: 1120px) 310px, 340px"
                 : "(max-width: 768px) 100vw, 380px"
           }
           className={cn(styles.image, isTransparentVisual && styles.imageContain)}
@@ -53,14 +53,9 @@ export default function SolutionCard({
 
       <div className={styles.body}>
         <div>
-          <div className={styles.topMeta}>
-            <span className={styles.iconBox}>
-              <SolutionIcon name={solution.icon} size={18} />
-            </span>
-            <h3 className={styles.title} style={{ marginBottom: 0 }}>
-              <Link href={detailHref}>{solution.name}</Link>
-            </h3>
-          </div>
+          <h3 className={styles.title}>
+            <Link href={detailHref}>{solution.name}</Link>
+          </h3>
           <p className={styles.description}>{solution.shortDescription}</p>
 
           {showCapabilities && solution.capabilities.length > 0 && (

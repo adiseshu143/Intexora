@@ -13,7 +13,7 @@ export const SOFTWARE_SOLUTIONS: Solution[] = [
       "We design and engineer fast, responsive websites—from focused landing pages to multi-page corporate platforms—built with clean semantic structure, accessibility, and clear customer conversion paths.",
     heroImage: "/images/software/websites/website-dev.jpg",
     heroImageAlt: "Desktop and laptop mockups displaying a responsive corporate website interface",
-    icon: "globe",
+    icon: "code",
     capabilities: [
       "Business websites",
       "Corporate websites",
@@ -104,7 +104,7 @@ export const SOFTWARE_SOLUTIONS: Solution[] = [
       "We craft clear, cohesive brand identities—combining custom logo concepts, typography systems, color guidelines, and stationery assets—so businesses appear unified across digital and physical touchpoints.",
     heroImage: "/images/software/logo-design/brand-identity.jpg",
     heroImageAlt: "Minimalist corporate brand identity cards, logo grid, and typography swatch presentation",
-    icon: "sparkles",
+    icon: "bezier",
     capabilities: [
       "Logo concepts",
       "Visual identity",
@@ -149,7 +149,7 @@ export const SOFTWARE_SOLUTIONS: Solution[] = [
       "We produce clean, structured visual design collateral—including product brochures, marketing creatives, promotional graphics, and digital presentation assets—aligned with your brand identity.",
     heroImage: "/images/software/graphic-design/creative-design.png",
     heroImageAlt: "3D brand identity color swatches, vector design tools, and print brochure compositions",
-    icon: "layers",
+    icon: "palette",
     capabilities: [
       "Promotional graphics",
       "Brochure designs",

@@ -69,6 +69,11 @@
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--color-primary-accessible);
+  transition: color var(--transition-fast);
+
+  @media (max-width: 768px) {
+    min-height: 44px;
+  }
 
   &:hover {
     color: var(--color-primary-dark);

@@ -4,7 +4,15 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import styles from "./FormStyles.module.scss";
 import Button from "@/components/ui/Button";
-import { ArrowUpRightIcon, MessageSquareIcon } from "@/components/ui/Icons";
+import {
+  ArrowUpRightIcon,
+  ErrorIcon,
+  MessageSquareIcon,
+  SendIcon,
+  SpinnerIcon,
+  SuccessIcon,
+  WarningIcon,
+} from "@/components/ui/Icons";
 import { SOFTWARE_SOLUTIONS } from "@/data/software-solutions";
 import { HARDWARE_SOLUTIONS } from "@/data/hardware-solutions";
 import { SolutionCategory } from "@/types/solution";
@@ -333,19 +341,24 @@ export default function QuoteRequestForm({
 
       {submitState.status === "success" && (
         <div role="status" className={styles.alertSuccess}>
-          {submitState.message}
+          <SuccessIcon size={17} className={styles.alertIcon} />
+          <span>{submitState.message}</span>
         </div>
       )}
 
       {submitState.status === "pendingIntegration" && (
         <div role="status" className={styles.alertPending}>
-          <strong>Delivery Integration Pending:</strong> {submitState.message}
+          <WarningIcon size={17} className={styles.alertIcon} />
+          <span>
+            <strong>Delivery Integration Pending:</strong> {submitState.message}
+          </span>
         </div>
       )}
 
       {submitState.status === "error" && (
         <div role="alert" className={styles.alertError}>
-          {submitState.message}
+          <ErrorIcon size={17} className={styles.alertIcon} />
+          <span>{submitState.message}</span>
         </div>
       )}
 
@@ -356,10 +369,16 @@ export default function QuoteRequestForm({
           size="lg"
           className={styles.submitButton}
         >
+          {submitState.status === "loading" && <SpinnerIcon size={16} />}
           <span>
             {submitState.status === "loading" ? "Sending..." : submitLabel}
           </span>
-          <ArrowUpRightIcon size={16} className={styles.submitBtnArrow} />
+          {submitState.status !== "loading" &&
+            (submitLabel.toLowerCase().includes("send") ? (
+              <SendIcon size={15} className={styles.submitBtnArrow} />
+            ) : (
+              <ArrowUpRightIcon size={16} className={styles.submitBtnArrow} />
+            ))}
         </Button>
 
         {supportingMessage && (

@@ -3,15 +3,8 @@
 import React, { useState } from "react";
 import styles from "./InteractiveProcessExplorer.module.scss";
 import Button from "@/components/ui/Button";
-import {
-  ArrowUpRightIcon,
-  CheckCircleIcon,
-  CodeIcon,
-  LifeBuoyIcon,
-  PenToolIcon,
-  SearchIcon,
-  SendIcon,
-} from "@/components/ui/Icons";
+import { ArrowUpRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import { Icon, WORKFLOW_ICON_MAP } from "@/components/ui/icon";
 import { PROCESS_STEPS } from "@/data/process";
 import { ProcessStep } from "@/types/company";
 import { cn } from "@/lib/utilities";
@@ -86,20 +79,8 @@ const STAGE_DETAILS: Record<string, StageDetails> = {
 };
 
 function StageIcon({ icon, size = 20 }: { icon: ProcessStep["icon"]; size?: number }) {
-  switch (icon) {
-    case "search":
-      return <SearchIcon size={size} />;
-    case "pen-tool":
-      return <PenToolIcon size={size} />;
-    case "code":
-      return <CodeIcon size={size} />;
-    case "check-square":
-      return <CheckCircleIcon size={size} />;
-    case "send":
-      return <SendIcon size={size} />;
-    case "life-buoy":
-      return <LifeBuoyIcon size={size} />;
-  }
+  const spec = WORKFLOW_ICON_MAP[icon] ?? WORKFLOW_ICON_MAP.search;
+  return <Icon name={spec.name} variant={spec.variant} size={size} />;
 }
 
 export default function InteractiveProcessExplorer() {

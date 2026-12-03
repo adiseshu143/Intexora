@@ -3,19 +3,14 @@ import Link from "next/link";
 import styles from "./AboutSection.module.scss";
 import Container from "@/components/ui/Container";
 import MotionReveal from "@/components/ui/MotionReveal";
-import AboutRiveAnimation from "./AboutRiveAnimation";
-import { ArrowRightIcon, DiamondIcon, EyeIcon, TargetIcon } from "@/components/ui/Icons";
+import AboutRiveLazy from "./AboutRiveLazy";
+import { ArrowRightIcon } from "@/components/ui/Icons";
+import { Icon, PILLAR_ICON_MAP } from "@/components/ui/icon";
 import { COMPANY_INFO } from "@/data/company";
 
 function PillarIcon({ icon }: { icon: "target" | "eye" | "diamond" }) {
-  switch (icon) {
-    case "target":
-      return <TargetIcon size={20} />;
-    case "eye":
-      return <EyeIcon size={20} />;
-    case "diamond":
-      return <DiamondIcon size={20} />;
-  }
+  const spec = PILLAR_ICON_MAP[icon] ?? PILLAR_ICON_MAP.target;
+  return <Icon name={spec.name} variant={spec.variant} size={20} animation="scale" />;
 }
 
 export default function AboutSection() {
@@ -27,7 +22,7 @@ export default function AboutSection() {
         <MotionReveal>
           <div className={styles.grid}>
             <div className={styles.imageCard}>
-              <AboutRiveAnimation />
+              <AboutRiveLazy />
             </div>
 
             <div>

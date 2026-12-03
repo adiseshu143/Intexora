@@ -2,23 +2,12 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./timeline.module.scss";
 import { Badge } from "@/components/ui/Badge";
-import {
-  CheckCircleIcon,
-  CodeIcon,
-  HeadsetIcon,
-  PenToolIcon,
-  RocketIcon,
-  SearchIcon,
-  ShieldCheckIcon,
-} from "@/components/ui/Icons";
+import { CheckCircleIcon } from "@/components/ui/Icons";
+import { Icon, WORKFLOW_ICON_MAP } from "@/components/ui/icon";
 import { WorkflowStage } from "@/data/workflow";
 import { cn } from "@/lib/utilities";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export interface TimelineProps {
   items: WorkflowStage[];
@@ -36,20 +25,8 @@ function StageNodeIcon({
   icon: WorkflowStage["icon"];
   size?: number;
 }) {
-  switch (icon) {
-    case "search":
-      return <SearchIcon size={size} />;
-    case "pen-tool":
-      return <PenToolIcon size={size} />;
-    case "code":
-      return <CodeIcon size={size} />;
-    case "shield-check":
-      return <ShieldCheckIcon size={size} />;
-    case "rocket":
-      return <RocketIcon size={size} />;
-    case "headset":
-      return <HeadsetIcon size={size} />;
-  }
+  const spec = WORKFLOW_ICON_MAP[icon] ?? WORKFLOW_ICON_MAP.search;
+  return <Icon name={spec.name} variant={spec.variant} size={size} />;
 }
 
 export default function Timeline({
@@ -96,7 +73,6 @@ export default function Timeline({
 
     const observer = new ResizeObserver(() => {
       updateBounds();
-      ScrollTrigger.refresh();
     });
     if (rootRef.current) observer.observe(rootRef.current);
     window.addEventListener("resize", updateBounds);
@@ -107,7 +83,7 @@ export default function Timeline({
     };
   }, [items.length, variant]);
 
-  // GSAP ScrollTrigger for scroll-driven orange rail progress and subtle stage reveals
+  // Lazy-load GSAP ScrollTrigger only when timeline nears viewport
   useEffect(() => {
     const root = rootRef.current;
     const fill = progressFillRef.current;
@@ -115,96 +91,124 @@ export default function Timeline({
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) {
-      gsap.set(fill, { scaleY: 1 });
+      fill.style.transform = "scaleY(1)";
       setCompletedUpTo(items.length - 1);
       return;
     }
 
-    const triggers: ScrollTrigger[] = [];
+    let cancelled = false;
+    let cleanupGsap: (() => void) | undefined;
 
-    const firstNode = nodeRefs.current[0];
-    const lastNode = nodeRefs.current[items.length - 1];
+    const setupScrollProgress = async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled) return;
 
-    if (firstNode && lastNode) {
-      gsap.set(fill, { scaleY: 0, transformOrigin: "top center" });
+      gsap.registerPlugin(ScrollTrigger);
+      const triggers: Array<{ kill: () => void }> = [];
 
-      const progressTrigger = ScrollTrigger.create({
-        trigger: firstNode,
-        start: "center 72%",
-        endTrigger: lastNode,
-        end: "center 58%",
-        scrub: 0.25,
-        onUpdate: (self) => {
-          const p = Math.max(0, Math.min(1, self.progress));
-          gsap.set(fill, { scaleY: p });
+      const firstNode = nodeRefs.current[0];
+      const lastNode = nodeRefs.current[items.length - 1];
 
-          const rootRect = root.getBoundingClientRect();
-          const firstY = firstNode.getBoundingClientRect().top - rootRect.top;
-          const lastY = lastNode.getBoundingClientRect().top - rootRect.top;
-          const span = Math.max(1, lastY - firstY);
+      if (firstNode && lastNode) {
+        gsap.set(fill, { scaleY: 0, transformOrigin: "top center" });
 
-          let highestReached = 0;
-          nodeRefs.current.forEach((nodeEl, idx) => {
-            if (!nodeEl) return;
-            const ratio = (nodeEl.getBoundingClientRect().top - rootRect.top - firstY) / span;
-            if (p + 0.04 >= ratio) {
-              highestReached = idx;
-            }
-          });
-          setCompletedUpTo(highestReached);
-        },
-      });
-      triggers.push(progressTrigger);
-    }
+        const progressTrigger = ScrollTrigger.create({
+          trigger: firstNode,
+          start: "center 72%",
+          endTrigger: lastNode,
+          end: "center 58%",
+          scrub: 0.25,
+          onUpdate: (self) => {
+            const p = Math.max(0, Math.min(1, self.progress));
+            gsap.set(fill, { scaleY: p });
 
-    // Individual row subtle entrance animation (only animate if below viewport fold on mount)
-    rowRefs.current.forEach((rowEl, idx) => {
-      const contentEl = contentRefs.current[idx];
-      const visualEl = visualRefs.current[idx];
-      if (!rowEl || !contentEl || !visualEl) return;
+            const rootRect = root.getBoundingClientRect();
+            const firstY = firstNode.getBoundingClientRect().top - rootRect.top;
+            const lastY = lastNode.getBoundingClientRect().top - rootRect.top;
+            const span = Math.max(1, lastY - firstY);
 
-      const rect = rowEl.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        gsap.set([contentEl, visualEl], { opacity: 1, y: 0, scale: 1 });
-        return;
+            let highestReached = 0;
+            nodeRefs.current.forEach((nodeEl, idx) => {
+              if (!nodeEl) return;
+              const ratio = (nodeEl.getBoundingClientRect().top - rootRect.top - firstY) / span;
+              if (p + 0.04 >= ratio) {
+                highestReached = idx;
+              }
+            });
+            setCompletedUpTo(highestReached);
+          },
+        });
+        triggers.push(progressTrigger);
       }
 
-      gsap.set(contentEl, { opacity: 0, y: 20 });
-      gsap.set(visualEl, { opacity: 0, scale: 0.97 });
+      const contentEls = contentRefs.current;
+      const visualEls = visualRefs.current;
 
-      const revealTrigger = ScrollTrigger.create({
-        trigger: rowEl,
-        start: "top 86%",
-        once: true,
-        onEnter: () => {
-          gsap.to(contentEl, {
-            opacity: 1,
-            y: 0,
-            duration: 0.56,
-            ease: "power3.out",
-            clearProps: "transform",
-          });
-          gsap.to(visualEl, {
-            opacity: 1,
-            scale: 1,
-            duration: 0.6,
-            delay: 0.06,
-            ease: "power3.out",
-            clearProps: "transform",
-          });
-        },
+      rowRefs.current.forEach((rowEl, idx) => {
+        const contentEl = contentEls[idx];
+        const visualEl = visualEls[idx];
+        if (!rowEl || !contentEl || !visualEl) return;
+
+        const rect = rowEl.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          gsap.set([contentEl, visualEl], { opacity: 1, y: 0, scale: 1 });
+          return;
+        }
+
+        gsap.set(contentEl, { opacity: 0, y: 20 });
+        gsap.set(visualEl, { opacity: 0, scale: 0.97 });
+
+        const revealTrigger = ScrollTrigger.create({
+          trigger: rowEl,
+          start: "top 86%",
+          once: true,
+          onEnter: () => {
+            gsap.to(contentEl, {
+              opacity: 1,
+              y: 0,
+              duration: 0.56,
+              ease: "power3.out",
+              clearProps: "transform",
+            });
+            gsap.to(visualEl, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.6,
+              delay: 0.06,
+              ease: "power3.out",
+              clearProps: "transform",
+            });
+          },
+        });
+        triggers.push(revealTrigger);
       });
-      triggers.push(revealTrigger);
-    });
 
-    const contentEls = contentRefs.current;
-    const visualEls = visualRefs.current;
+      cleanupGsap = () => {
+        triggers.forEach((t) => t.kill());
+        gsap.killTweensOf(fill);
+        contentEls.forEach((el) => el && gsap.killTweensOf(el));
+        visualEls.forEach((el) => el && gsap.killTweensOf(el));
+      };
+    };
+
+    const nearObs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          nearObs.disconnect();
+          void setupScrollProgress();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    nearObs.observe(root);
 
     return () => {
-      triggers.forEach((t) => t.kill());
-      gsap.killTweensOf(fill);
-      contentEls.forEach((el) => el && gsap.killTweensOf(el));
-      visualEls.forEach((el) => el && gsap.killTweensOf(el));
+      cancelled = true;
+      nearObs.disconnect();
+      cleanupGsap?.();
     };
   }, [items.length, variant]);
 

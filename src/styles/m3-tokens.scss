@@ -1,0 +1,146 @@
+/*
+ * INTEXORA Global — Material Design 3 (M3) Foundation Tokens
+ * Color Roles, Tonal Surfaces, Typography Roles, 4px/8px Spacing, Shape Scale, & Motion
+ */
+
+:root {
+  /* -----------------------------------------------------------
+   * 1. M3 Semantic Color Roles (INTEXORA Brand Tonal Palette)
+   * ----------------------------------------------------------- */
+  --md-sys-color-primary: #c44d00; /* Accessible WCAG AA Primary (White text >= 4.66:1) */
+  --md-sys-color-primary-hover: #a84000;
+  --md-sys-color-primary-brand: #ff6b00; /* Vivid Brand Accent (Icons, Highlights, Borders) */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffe3cc;
+  --md-sys-color-primary-soft: #fff1e6;
+  --md-sys-color-on-primary-container: #5c2100;
+
+  --md-sys-color-secondary: #111827; /* Dark Navy */
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e9ebee;
+  --md-sys-color-on-secondary-container: #111827;
+
+  --md-sys-color-tertiary: #d94800;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffe7d5;
+  --md-sys-color-on-tertiary-container: #5c2100;
+
+  /* M3 Neutral Surface Hierarchy (White-Derived & Tonal Container Depth) */
+  --md-sys-color-surface: #faf9f7;
+  --md-sys-color-surface-dim: #efede9;
+  --md-sys-color-surface-bright: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f6f5f3;
+  --md-sys-color-surface-container: #f0f1f3;
+  --md-sys-color-surface-container-high: #e9ebee;
+  --md-sys-color-surface-container-highest: #e2e4e8;
+
+  --md-sys-color-on-surface: #111827;
+  --md-sys-color-on-surface-variant: #475569;
+  --md-sys-color-on-surface-muted: #64748b;
+
+  --md-sys-color-outline: #64748b;
+  --md-sys-color-outline-variant: #e2e4e8;
+  --md-sys-color-outline-warm: #e8e3dd;
+  --md-sys-color-outline-primary-tint: #ffd5b8;
+
+  /* M3 Semantic Status Roles */
+  --md-sys-color-error: #b42318;
+  --md-sys-color-error-container: #fef2f2;
+  --md-sys-color-on-error-container: #7a1710;
+  --md-sys-color-success: #15803d;
+  --md-sys-color-success-container: #ecfdf5;
+  --md-sys-color-warning: #9a3412;
+  --md-sys-color-warning-container: #fff7ed;
+
+  /* M3 State Layer Tokens */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+  --md-sys-state-pressed-opacity: 0.12;
+  --md-sys-state-hover-primary: rgba(196, 77, 0, 0.08);
+  --md-sys-state-hover-neutral: rgba(17, 24, 39, 0.05);
+  --md-sys-state-hover-on-dark: rgba(255, 255, 255, 0.1);
+
+  /* -----------------------------------------------------------
+   * 2. M3 Typography Scale (Fluid Clamp + Roles)
+   * ----------------------------------------------------------- */
+  --md-sys-typescale-display-large-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  --md-sys-typescale-display-large-line: 1.1;
+  --md-sys-typescale-display-large-tracking: -0.03em;
+
+  --md-sys-typescale-display-medium-size: clamp(2.125rem, 3.6vw, 3.125rem);
+  --md-sys-typescale-display-medium-line: 1.12;
+  --md-sys-typescale-display-medium-tracking: -0.028em;
+
+  --md-sys-typescale-display-small-size: clamp(1.875rem, 3vw, 2.5rem);
+  --md-sys-typescale-display-small-line: 1.15;
+  --md-sys-typescale-display-small-tracking: -0.025em;
+
+  --md-sys-typescale-headline-large-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  --md-sys-typescale-headline-large-line: 1.18;
+
+  --md-sys-typescale-headline-medium-size: clamp(1.375rem, 2vw, 1.875rem);
+  --md-sys-typescale-headline-medium-line: 1.22;
+
+  --md-sys-typescale-headline-small-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  --md-sys-typescale-headline-small-line: 1.25;
+
+  --md-sys-typescale-title-large-size: 1.375rem;
+  --md-sys-typescale-title-medium-size: 1.125rem;
+  --md-sys-typescale-title-small-size: 0.9375rem;
+
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-body-medium-size: 0.9375rem;
+  --md-sys-typescale-body-small-size: 0.875rem;
+
+  --md-sys-typescale-label-large-size: 0.9375rem;
+  --md-sys-typescale-label-medium-size: 0.8125rem;
+  --md-sys-typescale-label-small-size: 0.72rem;
+
+  /* -----------------------------------------------------------
+   * 3. M3 Spacing Scale (4px base / 8px rhythm)
+   * ----------------------------------------------------------- */
+  --md-sys-space-1: 4px;
+  --md-sys-space-2: 8px;
+  --md-sys-space-3: 12px;
+  --md-sys-space-4: 16px;
+  --md-sys-space-6: 24px;
+  --md-sys-space-8: 32px;
+  --md-sys-space-10: 40px;
+  --md-sys-space-12: 48px;
+  --md-sys-space-16: 64px;
+  --md-sys-space-20: 80px;
+  --md-sys-space-24: 96px;
+
+  /* -----------------------------------------------------------
+   * 4. M3 Shape Scale
+   * ----------------------------------------------------------- */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* -----------------------------------------------------------
+   * 5. M3 Tonal Elevation Hierarchy (Levels 0–5, zero drop-shadows)
+   * ----------------------------------------------------------- */
+  --md-sys-elevation-0: var(--md-sys-color-surface-container-lowest);
+  --md-sys-elevation-1: var(--md-sys-color-surface-container-low);
+  --md-sys-elevation-2: var(--md-sys-color-surface-container);
+  --md-sys-elevation-3: var(--md-sys-color-surface-container-high);
+  --md-sys-elevation-4: var(--md-sys-color-surface-container-highest);
+  --md-sys-elevation-5: #dcdfe4;
+
+  /* -----------------------------------------------------------
+   * 6. M3 Motion Duration & Easing Curves
+   * ----------------------------------------------------------- */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  --md-sys-motion-duration-short: 180ms;
+  --md-sys-motion-duration-medium: 260ms;
+  --md-sys-motion-duration-long: 400ms;
+}

@@ -66,35 +66,40 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.9375rem;
+  min-height: 40px;
+  font-size: var(--md-sys-typescale-label-large-size);
   font-weight: 500;
-  color: var(--color-heading);
-  padding: 8px 2px;
+  color: var(--md-sys-color-on-surface);
+  padding: 8px 10px;
+  border-radius: var(--md-sys-shape-corner-small);
   border: none;
   background: transparent;
   cursor: pointer;
   position: relative;
-  transition: color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
   white-space: nowrap;
 
   &:hover {
-    color: var(--color-primary-accessible);
+    color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-state-hover-primary);
   }
 }
 
 .active {
-  color: var(--color-primary-accessible);
+  color: var(--md-sys-color-primary);
   font-weight: 600;
 
   &::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
+    left: 10px;
+    right: 10px;
+    bottom: 2px;
     height: 2px;
-    background-color: var(--color-primary);
-    border-radius: 2px;
+    background-color: var(--md-sys-color-primary);
+    border-radius: var(--md-sys-shape-corner-full);
   }
 }
 
@@ -119,23 +124,8 @@
   }
 }
 
-.menuButton {
+.actions .menuButton {
   display: none;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-white);
-  color: var(--color-heading);
-  cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-
-  &:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-  }
 
   @media (max-width: 1080px) {
     display: inline-flex;

@@ -19,7 +19,7 @@ interface CTASectionProps {
 export default function CTASection({
   title = "Have a Software or Hardware Requirement?",
   description = "Share your goals and technical scope to receive a tailored project quotation from our engineering and digital product teams.",
-  primaryLabel = "Request a Quote",
+  primaryLabel = "Get in Touch",
   primaryHref = "/request-quote",
   secondaryLabel = "Explore Solutions",
   secondaryHref = "/solutions",

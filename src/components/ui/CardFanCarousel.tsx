@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import gsap from "gsap";
 import styles from "./CardFanCarousel.module.scss";
 import IndustryFanCard from "@/components/industries/IndustryFanCard";
 import IndustryCarouselControls from "@/components/industries/IndustryCarouselControls";
@@ -103,8 +102,7 @@ function computeFanMetrics(containerWidth: number): ResponsiveFanMetrics {
     };
   }
 
-  // Mobile (< 560px): crisp readable centered card with swipe + navigation buttons
-  const activeW = Math.min(340, Math.max(272, safeWidth - 16));
+  const activeW = Math.min(340, Math.max(256, safeWidth - 16));
   return {
     visibleRadius: 0,
     activeWidth: activeW,
@@ -148,7 +146,6 @@ export default function CardFanCarousel({ items, initialIndex = 2 }: CardFanCaro
 
   const metrics = useMemo(() => computeFanMetrics(containerWidth), [containerWidth]);
 
-  // Measure actual stage container width dynamically for balanced fan spacing
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -162,13 +159,14 @@ export default function CardFanCarousel({ items, initialIndex = 2 }: CardFanCaro
     mq.addEventListener("change", handleMotionChange);
 
     if (el.clientWidth > 0) {
-      setContainerWidth(el.clientWidth);
+      const nextWidth = el.clientWidth;
+      setContainerWidth((prev) => (prev === nextWidth ? prev : nextWidth));
     }
 
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry && entry.contentRect.width > 0) {
-        setContainerWidth(Math.round(entry.contentRect.width));
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth > 0) {
+        const nextWidth = el.clientWidth;
+        setContainerWidth((prev) => (prev === nextWidth ? prev : nextWidth));
       }
     });
     observer.observe(el);
@@ -179,138 +177,110 @@ export default function CardFanCarousel({ items, initialIndex = 2 }: CardFanCaro
     };
   }, []);
 
-  // Kill all GSAP tweens on unmount
-  useEffect(() => {
-    const cards = cardRefs.current;
-    const details = detailRefs.current;
-    return () => {
-      cards.forEach((el) => el && gsap.killTweensOf(el));
-      details.forEach((el) => el && gsap.killTweensOf(el));
+  const getPoseForMetrics = useCallback((offset: number, m: ResponsiveFanMetrics) => {
+    if (offset === 0) {
+      return {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        opacity: 1,
+        zIndex: 30,
+        width: m.activeWidth,
+        height: m.activeHeight,
+        pointerEvents: "auto" as const,
+      };
+    }
+
+    const abs = Math.abs(offset);
+    const sign = offset < 0 ? -1 : 1;
+
+    if (abs === 1 && m.visibleRadius >= 1) {
+      return {
+        x: sign * m.x1,
+        y: m.y1,
+        rotation: sign * m.r1,
+        scale: m.s1,
+        opacity: 0.96,
+        zIndex: 20,
+        width: m.sideWidth,
+        height: m.sideHeight,
+        pointerEvents: "auto" as const,
+      };
+    }
+
+    if (abs === 2 && m.visibleRadius >= 2) {
+      return {
+        x: sign * m.x2,
+        y: m.y2,
+        rotation: sign * m.r2,
+        scale: m.s2,
+        opacity: 0.9,
+        zIndex: 10,
+        width: m.sideWidth,
+        height: m.sideHeight,
+        pointerEvents: "auto" as const,
+      };
+    }
+
+    return {
+      x: 0,
+      y: 44,
+      rotation: 0,
+      scale: 0.66,
+      opacity: 0,
+      zIndex: 1,
+      width: m.sideWidth,
+      height: m.sideHeight,
+      pointerEvents: "none" as const,
     };
   }, []);
 
-  const getTargetPose = useCallback(
-    (offset: number) => {
-      if (offset === 0) {
-        return {
-          x: 0,
-          y: 0,
-          rotation: 0,
-          scale: 1,
-          opacity: 1,
-          zIndex: 30,
-          width: metrics.activeWidth,
-          height: metrics.activeHeight,
-          pointerEvents: "auto" as const,
-        };
-      }
-
-      const abs = Math.abs(offset);
-      const sign = offset < 0 ? -1 : 1;
-
-      if (abs === 1 && metrics.visibleRadius >= 1) {
-        return {
-          x: sign * metrics.x1,
-          y: metrics.y1,
-          rotation: sign * metrics.r1,
-          scale: metrics.s1,
-          opacity: 0.96,
-          zIndex: 20,
-          width: metrics.sideWidth,
-          height: metrics.sideHeight,
-          pointerEvents: "auto" as const,
-        };
-      }
-
-      if (abs === 2 && metrics.visibleRadius >= 2) {
-        return {
-          x: sign * metrics.x2,
-          y: metrics.y2,
-          rotation: sign * metrics.r2,
-          scale: metrics.s2,
-          opacity: 0.9,
-          zIndex: 10,
-          width: metrics.sideWidth,
-          height: metrics.sideHeight,
-          pointerEvents: "auto" as const,
-        };
-      }
-
-      return {
-        x: 0,
-        y: 44,
-        rotation: 0,
-        scale: 0.66,
-        opacity: 0,
-        zIndex: 1,
-        width: metrics.sideWidth,
-        height: metrics.sideHeight,
-        pointerEvents: "none" as const,
-      };
-    },
-    [metrics]
-  );
-
-  // Position cards synchronously on first mount (without reverting between transitions)
   useIsomorphicLayoutEffect(() => {
+    const stageEl = stageRef.current;
+    const liveWidth = stageEl && stageEl.clientWidth > 0 ? stageEl.clientWidth : containerWidth;
+    if (!hasMountedRef.current && liveWidth !== containerWidth) {
+      setContainerWidth(liveWidth);
+    }
+    const activeMetrics = liveWidth !== containerWidth ? computeFanMetrics(liveWidth) : metrics;
+
     const isInitialMount = !hasMountedRef.current;
     hasMountedRef.current = true;
 
     const didIndexChange = prevActiveRef.current !== activeIndex;
     prevActiveRef.current = activeIndex;
 
+    const animateCard = didIndexChange && !isInitialMount && !reducedMotionRef.current;
+
     items.forEach((_, idx) => {
       const cardEl = cardRefs.current[idx];
       if (!cardEl) return;
 
       const offset = getCircularOffset(idx, activeIndex, items.length);
-      const pose = getTargetPose(offset);
+      const pose = getPoseForMetrics(offset, activeMetrics);
 
-      gsap.killTweensOf(cardEl);
-      gsap.set(cardEl, {
-        xPercent: -50,
-        yPercent: -50,
-        zIndex: pose.zIndex,
-        pointerEvents: pose.pointerEvents,
-      });
-
-      if (isInitialMount || reducedMotionRef.current) {
-        gsap.set(cardEl, {
-          x: pose.x,
-          y: pose.y,
-          rotation: pose.rotation,
-          scale: pose.scale,
-          opacity: pose.opacity,
-          width: pose.width,
-          height: pose.height,
-        });
-        return;
-      }
-
-      gsap.to(cardEl, {
-        x: pose.x,
-        y: pose.y,
-        rotation: pose.rotation,
-        scale: pose.scale,
-        opacity: pose.opacity,
-        width: pose.width,
-        height: pose.height,
-        duration: 0.54,
-        ease: "power3.inOut",
-        overwrite: "auto",
-      });
+      cardEl.style.transition = animateCard
+        ? "transform 520ms cubic-bezier(0.65, 0, 0.35, 1), opacity 520ms ease, width 520ms ease, height 520ms ease"
+        : "none";
+      cardEl.style.zIndex = String(pose.zIndex);
+      cardEl.style.pointerEvents = pose.pointerEvents;
+      cardEl.style.opacity = String(pose.opacity);
+      cardEl.style.width = `${pose.width}px`;
+      cardEl.style.height = `${pose.height}px`;
+      cardEl.style.transform = `translate3d(calc(-50% + ${pose.x}px), calc(-50% + ${pose.y}px), 0) rotate(${pose.rotation}deg) scale(${pose.scale})`;
     });
 
     const activeDetailEl = detailRefs.current[activeIndex];
     if (activeDetailEl && didIndexChange && !reducedMotionRef.current) {
-      gsap.killTweensOf(activeDetailEl);
-      gsap.fromTo(
-        activeDetailEl,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.34, delay: 0.14, ease: "power2.out" }
+      activeDetailEl.animate(
+        [
+          { opacity: 0, transform: "translate3d(0, 12px, 0)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ],
+        { duration: 340, delay: 120, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
       );
     }
-  }, [activeIndex, getTargetPose, items]);
+  }, [activeIndex, containerWidth, getPoseForMetrics, items, metrics]);
 
   const handleSelect = useCallback((idx: number) => {
     setActiveIndex(idx);
@@ -331,16 +301,13 @@ export default function CardFanCarousel({ items, initialIndex = 2 }: CardFanCaro
       const offset = getCircularOffset(idx, activeIndex, items.length);
       if (!cardEl || offset === 0) return;
 
-      const pose = getTargetPose(offset);
-      gsap.to(cardEl, {
-        y: pose.y - 12,
-        scale: Math.min(0.96, pose.scale + 0.04),
-        duration: 0.24,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
+      const pose = getPoseForMetrics(offset, metrics);
+      const hoverScale = Math.min(0.96, pose.scale + 0.04);
+      cardEl.style.transition =
+        "transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease";
+      cardEl.style.transform = `translate3d(calc(-50% + ${pose.x}px), calc(-50% + ${pose.y - 12}px), 0) rotate(${pose.rotation}deg) scale(${hoverScale})`;
     },
-    [activeIndex, getTargetPose, items.length]
+    [activeIndex, getPoseForMetrics, items.length, metrics]
   );
 
   const handleHoverEnd = useCallback(
@@ -350,16 +317,12 @@ export default function CardFanCarousel({ items, initialIndex = 2 }: CardFanCaro
       const offset = getCircularOffset(idx, activeIndex, items.length);
       if (!cardEl || offset === 0) return;
 
-      const pose = getTargetPose(offset);
-      gsap.to(cardEl, {
-        y: pose.y,
-        scale: pose.scale,
-        duration: 0.24,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
+      const pose = getPoseForMetrics(offset, metrics);
+      cardEl.style.transition =
+        "transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease";
+      cardEl.style.transform = `translate3d(calc(-50% + ${pose.x}px), calc(-50% + ${pose.y}px), 0) rotate(${pose.rotation}deg) scale(${pose.scale})`;
     },
-    [activeIndex, getTargetPose, items.length]
+    [activeIndex, getPoseForMetrics, items.length, metrics]
   );
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

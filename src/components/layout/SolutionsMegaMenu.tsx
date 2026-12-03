@@ -8,14 +8,16 @@ import { ArrowRightIcon, SolutionIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/utilities";
 
 interface SolutionsMegaMenuProps {
+  id?: string;
   onSelect: () => void;
 }
 
-export default function SolutionsMegaMenu({ onSelect }: SolutionsMegaMenuProps) {
+export default function SolutionsMegaMenu({ id, onSelect }: SolutionsMegaMenuProps) {
   const { software, hardware } = MEGA_MENU_GROUPS;
 
   return (
-    <div className={styles.panel} role="menu" aria-label="Solutions Mega Menu">
+    <div id={id} className={styles.panel} role="menu" aria-label="Solutions Mega Menu">
+      <div className={styles.hoverBridge} aria-hidden="true" />
       <div className={styles.columns}>
         <div className={styles.col}>
           <div className={styles.colHeading}>{software.heading}</div>

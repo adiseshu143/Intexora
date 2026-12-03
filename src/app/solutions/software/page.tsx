@@ -11,13 +11,7 @@ import { SOFTWARE_SOLUTIONS } from "@/data/software-solutions";
 import { PROCESS_STEPS } from "@/data/process";
 import { FAQ_ITEMS } from "@/data/faq";
 import { buildPageMetadata } from "@/lib/seo";
-import {
-  ArrowUpRightIcon,
-  GlobeIcon,
-  LayersIcon,
-  SmartphoneIcon,
-  SparklesIcon,
-} from "@/components/ui/Icons";
+import { ArrowUpRightIcon, SolutionIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Software & Digital Solutions",
@@ -28,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const SOFTWARE_PILLARS = [
   {
-    icon: "globe" as const,
+    icon: "code" as const,
     title: "Responsive Web Engineering",
     text: "Clean semantic websites structured around clarity, accessibility, and buyer conversion.",
   },
@@ -38,12 +32,12 @@ const SOFTWARE_PILLARS = [
     text: "Web portals and mobile companion applications tailored around operational workflows.",
   },
   {
-    icon: "sparkles" as const,
+    icon: "bezier" as const,
     title: "Memorable Brand Identity",
     text: "Scalable logo marks, visual typography systems, and unified brand style guidelines.",
   },
   {
-    icon: "layers" as const,
+    icon: "palette" as const,
     title: "Cohesive Visual Collateral",
     text: "Corporate brochures, product sheets, and marketing assets built for technical clarity.",
   },
@@ -89,10 +83,7 @@ export default function SoftwareSolutionsCategoryPage() {
             {SOFTWARE_PILLARS.map((pillar) => (
               <div key={pillar.title} className={styles.pillarItem}>
                 <span className={styles.pillarIcon}>
-                  {pillar.icon === "globe" && <GlobeIcon size={20} />}
-                  {pillar.icon === "smartphone" && <SmartphoneIcon size={20} />}
-                  {pillar.icon === "sparkles" && <SparklesIcon size={20} />}
-                  {pillar.icon === "layers" && <LayersIcon size={20} />}
+                  <SolutionIcon name={pillar.icon} size={20} />
                 </span>
                 <div>
                   <h2 className={styles.pillarTitle}>{pillar.title}</h2>

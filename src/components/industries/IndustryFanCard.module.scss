@@ -15,15 +15,15 @@
 }
 
 .cardActive {
-  width: 374px;
+  width: min(374px, calc(100% - 12px));
   height: 488px;
   background-color: var(--color-white);
   border: 1.5px solid var(--color-primary);
-  box-shadow: 0 18px 42px rgba(16, 24, 40, 0.1);
   padding: 20px 22px 22px;
   border-radius: 26px;
 
   @media (max-width: 640px) {
+    width: min(340px, calc(100% - 8px));
     padding: 18px 18px 20px;
     border-radius: 22px;
   }
@@ -34,15 +34,13 @@
   height: 356px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
   padding: 16px 16px 18px;
   border-radius: 22px;
   cursor: pointer;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast);
 
   &:hover {
     border-color: var(--color-primary);
-    box-shadow: 0 14px 30px rgba(255, 106, 0, 0.14);
   }
 }
 
@@ -84,7 +82,7 @@
 .iconBadge {
   width: 34px;
   height: 34px;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background-color: var(--color-primary-light);
   color: var(--color-primary);
   display: inline-flex;

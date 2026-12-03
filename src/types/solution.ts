@@ -1,13 +1,21 @@
 export type SolutionCategory = "software" | "hardware";
 
 export type SolutionIconName =
-  | "globe"
+  | "code"
   | "smartphone"
+  | "bezier"
+  | "palette"
+  | "network"
+  | "home-signal"
+  | "cpu"
+  | "bolt"
+  | "gears"
+  | "diagram"
+  | "globe"
   | "sparkles"
   | "layers"
   | "wifi"
   | "home"
-  | "cpu"
   | "zap"
   | "cog"
   | "circuit";

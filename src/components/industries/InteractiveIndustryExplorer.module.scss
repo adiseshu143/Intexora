@@ -67,7 +67,7 @@
 .cardIcon {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background-color: var(--color-primary-light);
   color: var(--color-primary);
   display: inline-flex;
@@ -126,7 +126,7 @@
 .detailIcon {
   width: 48px;
   height: 48px;
-  border-radius: var(--radius-md);
+  border-radius: 50%;
   background-color: var(--color-primary-light);
   color: var(--color-primary);
   display: inline-flex;

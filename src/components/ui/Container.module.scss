@@ -3,16 +3,18 @@
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 32px;
-  padding-right: 32px;
+  padding-left: clamp(16px, 3vw, 48px);
+  padding-right: clamp(16px, 3vw, 48px);
 
-  @media (max-width: 1024px) {
-    padding-left: 24px;
-    padding-right: 24px;
+  @media (min-width: 1600px) {
+    max-width: 1420px;
+    padding-left: 56px;
+    padding-right: 56px;
   }
 
-  @media (max-width: 640px) {
-    padding-left: 16px;
-    padding-right: 16px;
+  @media (min-width: 2200px) {
+    max-width: 1520px;
+    padding-left: 64px;
+    padding-right: 64px;
   }
 }

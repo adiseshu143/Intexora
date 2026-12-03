@@ -2,7 +2,13 @@ import React from "react";
 import Link from "next/link";
 import styles from "./Footer.module.scss";
 import FooterMotion from "./FooterMotion";
-import { ArrowUpRightIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
+import {
+  ArrowUpRightIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  SocialBrandIcon,
+} from "@/components/ui/Icons";
 import { COMPANY_INFO } from "@/data/company";
 import { FOOTER_QUICK_LINKS } from "@/data/navigation";
 import { SOFTWARE_SOLUTIONS } from "@/data/software-solutions";
@@ -39,7 +45,7 @@ export default function Footer() {
                           className={styles.socialLink}
                           aria-label={social.label}
                         >
-                          {social.platform}
+                          <SocialBrandIcon platform={social.platform} size={18} />
                         </a>
                       </li>
                     ))}

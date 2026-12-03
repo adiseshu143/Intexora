@@ -13,7 +13,7 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "We architect practical IoT solutions connecting field sensors, gateways, and cloud or local monitoring interfaces—engineered around real operational monitoring and automation requirements.",
     heroImage: "/images/hardware/iot/iot-solutions.png",
     heroImageAlt: "3D industrial IoT gateway unit surrounded by wireless sensor nodes and connectivity rings",
-    icon: "wifi",
+    icon: "network",
     capabilities: [
       "Connected sensor & node integration",
       "Device-to-dashboard telemetry workflows",
@@ -58,7 +58,7 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "We design customized home automation systems combining smart switches, environmental sensors, and intuitive control interfaces for modern residential spaces.",
     heroImage: "/images/hardware/home-automation/smart-home.png",
     heroImageAlt: "3D smart home wall control panel, automation relay hub, and wireless controller node",
-    icon: "home",
+    icon: "home-signal",
     capabilities: [
       "Smart lighting & appliance control concepts",
       "Wall-panel & mobile control integration",
@@ -148,7 +148,7 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "When standard off-the-shelf hardware does not fit, we engineer customized electronic assemblies and functional prototypes built around your operational environment, interfaces, and enclosure constraints.",
     heroImage: "/images/hardware/electronics/custom-electronics.jpg",
     heroImageAlt: "Illustrative customized electronic module and prototype enclosure diagram",
-    icon: "zap",
+    icon: "bolt",
     capabilities: [
       "Requirement-driven electronic system design",
       "Custom circuit module prototyping",
@@ -193,7 +193,7 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "We design customized mechanical assemblies, protective product enclosures, brackets, and precision hardware components tailored to fit your electronic systems and physical deployment environments.",
     heroImage: "/images/hardware/mechanical/custom-mechanical.jpg",
     heroImageAlt: "Illustrative CAD mechanical assembly and precision component engineering diagram",
-    icon: "cog",
+    icon: "gears",
     capabilities: [
       "3D mechanical CAD modeling & assemblies",
       "Custom electronic & IoT product enclosures",
@@ -238,7 +238,7 @@ export const HARDWARE_SOLUTIONS: Solution[] = [
       "We support schematic capture, printed circuit board layout, and manufacturing coordination tailored to your custom electronic and embedded hardware designs.",
     heroImage: "/images/hardware/pcb/pcb-design.jpg",
     heroImageAlt: "Illustrative printed circuit board layout and copper routing diagram",
-    icon: "circuit",
+    icon: "diagram",
     capabilities: [
       "Schematic capture & circuit layout design",
       "Component placement & routing organization",

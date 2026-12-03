@@ -45,22 +45,31 @@
   line-height: 1.45;
   transition:
     border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    outline-color var(--transition-fast);
 
   &::placeholder {
     color: #64748b;
   }
 
   &:focus {
-    outline: none;
+    outline: 2px solid #ffd5b8;
+    outline-offset: 0;
     border-color: #ff6600;
-    box-shadow: 0 0 0 3px #fff0e5;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+    padding: 12px 14px;
   }
 }
 
 .input,
 .select {
   min-height: 44px;
+
+  @media (max-width: 768px) {
+    min-height: 48px;
+  }
 }
 
 .inputError {
@@ -139,11 +148,19 @@
 .alertSuccess,
 .alertError,
 .alertPending {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   padding: 14px 16px;
   border-radius: 10px;
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 500;
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .alertSuccess {
