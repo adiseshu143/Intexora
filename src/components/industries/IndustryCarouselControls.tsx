@@ -21,9 +21,6 @@ export default function IndustryCarouselControls({
   onNext,
   onSelect,
 }: IndustryCarouselControlsProps) {
-  const activeNumber = items[activeIndex]?.number ?? "01";
-  const totalPadded = String(items.length).padStart(2, "0");
-
   return (
     <div className={styles.controlsWrap}>
       <div className={styles.controlsRow}>
@@ -45,7 +42,7 @@ export default function IndustryCarouselControls({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                aria-label={`${item.number} ${item.name}`}
+                aria-label={item.name}
                 onClick={() => onSelect(idx)}
                 className={cn(styles.dotButton, isSelected && styles.dotActive)}
               />
@@ -62,12 +59,6 @@ export default function IndustryCarouselControls({
           <ArrowRightIcon size={18} />
         </button>
       </div>
-
-      <p className={styles.counter} aria-live="polite">
-        <span className={styles.counterCurrent}>{activeNumber}</span>
-        <span className={styles.counterDivider}>/</span>
-        <span>{totalPadded}</span>
-      </p>
     </div>
   );
 }

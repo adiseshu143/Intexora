@@ -55,11 +55,8 @@ export default function IndustryFanCard({
       onMouseEnter={!isActive && isVisible ? onHoverStart : undefined}
       onMouseLeave={!isActive && isVisible ? onHoverEnd : undefined}
     >
-      {/* Top Meta: Industry Number + Category Icon */}
+      {/* Top Meta: Category Icon */}
       <div className={styles.topBar}>
-        <span className={cn(styles.numberBadge, isActive && styles.numberBadgeActive)}>
-          {item.number}
-        </span>
         <span className={cn(styles.iconBadge, isActive && styles.iconBadgeActive)}>
           <IndustryCategoryIcon icon={item.icon} size={isActive ? 19 : 16} />
         </span>
